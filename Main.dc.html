@@ -1,0 +1,138 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Manrope', system-ui, -apple-system, sans-serif; }
+    a { color: #7c3aed; } a:hover { color: #6d28d9; }
+    input::placeholder { color: #b9bcc4; }
+    input:focus { outline: none; }
+  </style>
+</helmet>
+
+<div style="width:1100px; min-height:560px; background:#f4f4f5; padding:56px 64px; display:flex; align-items:center; gap:96px;">
+
+  <!-- Left: form -->
+  <div style="display:flex; flex-direction:column; gap:28px; width:340px; flex-shrink:0;">
+
+    <!-- logo placeholder -->
+    <div style="width:150px; height:52px; background:#e7e7ea; border-radius:12px;"></div>
+
+    <!-- phone number -->
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <label style="font-size:13px; font-weight:600; color:#8a8d96;">Mobil nömrə</label>
+      <div style="display:flex; align-items:center; background:#ffffff; border:1px solid #e5e5e8; border-radius:14px; padding:16px 18px;">
+        <input type="text" value="+994 (__) ___ __ __" readonly
+          style="border:none; background:transparent; font-size:16px; font-weight:700; color:#1a1a1f; width:100%; padding:0; letter-spacing:0.3px;">
+      </div>
+    </div>
+
+    <!-- amount + presets -->
+    <div style="display:flex; gap:14px;">
+      <div style="display:flex; flex-direction:column; gap:10px; flex:1;">
+        <label style="font-size:13px; font-weight:600; color:#8a8d96;">Məbləğ</label>
+        <div style="display:flex; align-items:center; justify-content:space-between; background:#ffffff; border:1px solid #e5e5e8; border-radius:14px; padding:16px 18px;">
+          <span style="font-size:16px; font-weight:700; color:#1a1a1f;">{{amount}}</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c7c9d1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:10px; flex:1;">
+        <label style="font-size:13px; font-weight:600; color:#8a8d96;">Məbləği seç</label>
+        <div style="display:flex; gap:8px;">
+          <sc-for list="{{presets}}" as="p" hint-placeholder-count="3">
+            <button onClick="{{p.pick}}" style="{{p.style}}">{{p.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <!-- pay button -->
+    <button style="margin-top:8px; background:#f2622e; color:#ffffff; border:none; border-radius:999px; padding:18px 0; font-size:16px; font-weight:700; font-family:inherit; cursor:pointer; box-shadow:0 10px 24px -8px rgba(242,98,46,0.55);">Ödə</button>
+  </div>
+
+  <!-- Right: card -->
+  <div style="position:relative; width:452px; height:270px; border-radius:22px; padding:32px; flex-shrink:0;
+    background:linear-gradient(135deg, #6f2bb0 0%, #4a1a86 55%, #2f1160 100%);
+    box-shadow:0 28px 50px -16px rgba(58,17,110,0.45);
+    display:flex; flex-direction:column; justify-content:space-between; overflow:hidden;">
+
+    <!-- decorative wave lines -->
+    <svg width="452" height="270" viewBox="0 0 452 270" style="position:absolute; inset:0; opacity:0.14;">
+      <path d="M 90 -20 C 180 60, 60 140, 150 220 C 220 280, 320 260, 420 320" stroke="#ffffff" stroke-width="2" fill="none"/>
+      <path d="M 130 -30 C 220 50, 100 130, 190 210 C 260 270, 360 250, 452 300" stroke="#ffffff" stroke-width="2" fill="none"/>
+      <path d="M 170 -40 C 260 40, 140 120, 230 200 C 300 260, 400 240, 452 280" stroke="#ffffff" stroke-width="2" fill="none"/>
+    </svg>
+
+    <!-- top row: brand placeholder -->
+    <div style="position:relative; z-index:1;">
+      <div style="width:96px; height:26px; background:rgba(255,255,255,0.94); border-radius:8px;"></div>
+    </div>
+
+    <!-- chip + contactless -->
+    <div style="position:relative; z-index:1; display:flex; align-items:center; gap:12px; margin-top:-6px;">
+      <svg width="38" height="30" viewBox="0 0 38 30" fill="none">
+        <rect x="1" y="1" width="36" height="28" rx="6" fill="#d9caa0" stroke="#b9a97a" stroke-width="1"/>
+        <line x1="13" y1="1" x2="13" y2="29" stroke="#b9a97a" stroke-width="1"/>
+        <line x1="25" y1="1" x2="25" y2="29" stroke="#b9a97a" stroke-width="1"/>
+        <line x1="1" y1="10" x2="37" y2="10" stroke="#b9a97a" stroke-width="1"/>
+        <line x1="1" y1="20" x2="37" y2="20" stroke="#b9a97a" stroke-width="1"/>
+      </svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2" stroke-linecap="round">
+        <path d="M8.5 4.5a10 10 0 0 1 0 15"></path>
+        <path d="M5.5 7.5a6 6 0 0 1 0 9"></path>
+      </svg>
+    </div>
+
+    <!-- card number entry -->
+    <div style="position:relative; z-index:1; display:flex; flex-direction:column; gap:8px;">
+      <span style="font-size:12px; font-weight:600; color:rgba(255,255,255,0.8);">Kartın ilk 6 rəqəmini əlavə et</span>
+      <div style="background:#ffffff; border-radius:12px; padding:14px 16px;">
+        <input type="text" value="XXXX XX" readonly
+          style="border:none; background:transparent; width:100%; padding:0; font-size:16px; font-weight:700; color:#26282f; letter-spacing:4px;">
+      </div>
+    </div>
+
+    <!-- bottom row: expire + holder placeholder -->
+    <div style="position:relative; z-index:1; display:flex; align-items:flex-end; justify-content:space-between;">
+      <div style="display:flex; flex-direction:column; gap:4px;">
+        <span style="font-size:11px; color:rgba(255,255,255,0.65);">Expire</span>
+        <span style="font-size:15px; font-weight:700; color:#ffffff;">10/25</span>
+      </div>
+      <div style="width:118px; height:30px; background:rgba(255,255,255,0.94); border-radius:8px;"></div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  renderVals() {
+    const options = [5, 10, 50];
+    const selected = this.state.selected ?? 5;
+    const presets = options.map((v) => {
+      const isSel = v === selected;
+      return {
+        label: String(v),
+        style: `flex:1; padding:14px 0; border-radius:12px; border:none; font-family:inherit; font-size:15px; font-weight:700; cursor:pointer; background:${isSel ? '#1e9de3' : '#eceef1'}; color:${isSel ? '#ffffff' : '#3a3c44'};`,
+        pick: () => this.setState({ selected: v }),
+      };
+    });
+    return {
+      amount: String(selected),
+      presets,
+    };
+  }
+}
+</script>
+</body>
+</html>

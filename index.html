@@ -1,0 +1,2505 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8" />
+<title>Uduş.az</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Uduş.az — idman mərcləri, canlı yayım və kampaniyalar (nümayiş məqsədli sayt)." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --red-950:#330810;
+    --red-800:#5c0f19;
+    --red-700:#71121b;
+    --red-600:#8f1620;
+    --red-500:#ab1b26;
+    --gold-400:#e3b458;
+    --gold-300:#eec988;
+    --ink-950:#221214;
+    --ink-800:#3d2226;
+    --ink-500:#6f5457;
+    --cream-50:#fdf9f6;
+    --cream-100:#f6ede8;
+    --line:#e9dcd5;
+    --surface:#ffffff;
+    --bg:var(--cream-50);
+    --text:var(--ink-950);
+    --text-muted:var(--ink-500);
+    --shadow: 0 20px 45px -20px rgba(69,10,16,0.35);
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#170b0d;
+      --surface:#231316;
+      --cream-100:#2b1518;
+      --line:#3d2226;
+      --text:#f6ece6;
+      --text-muted:#c9a9a4;
+      --shadow: 0 20px 45px -18px rgba(0,0,0,0.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#170b0d;
+    --surface:#231316;
+    --cream-100:#2b1518;
+    --line:#3d2226;
+    --text:#f6ece6;
+    --text-muted:#c9a9a4;
+    --shadow: 0 20px 45px -18px rgba(0,0,0,0.6);
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Manrope', system-ui, sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.brand,.nav a,.btn,.stat-label{
+    font-family:'Oswald', 'Arial Narrow', sans-serif;
+  }
+  h1,h2,h3{text-wrap:balance; margin:0;}
+  a{color:inherit;}
+  img{max-width:100%;}
+  button{ font-family:inherit; }
+
+  /* ---------- Header ---------- */
+  header{
+    background:linear-gradient(135deg, var(--red-800), var(--red-600) 60%, var(--red-700));
+    color:#fff;
+    padding:0 clamp(16px,4vw,48px);
+    position:relative;
+    z-index:20;
+  }
+  .topbar{
+    max-width:1280px;
+    margin:0 auto;
+    display:flex;
+    align-items:center;
+    gap:28px;
+    height:76px;
+  }
+  .brand{
+    display:flex;
+    align-items:baseline;
+    gap:2px;
+    font-size:26px;
+    font-weight:700;
+    letter-spacing:0.5px;
+    text-decoration:none;
+    flex-shrink:0;
+    background:none; border:none; cursor:pointer; color:#fff;
+  }
+  .brand .az{ color:var(--gold-300); }
+  .nav{
+    display:flex;
+    align-items:center;
+    gap:26px;
+    flex:1;
+    font-size:15px;
+    font-weight:500;
+    letter-spacing:0.3px;
+  }
+  .nav button{
+    background:none;
+    text-decoration:none;
+    color:rgba(255,255,255,0.92);
+    display:flex; align-items:center; gap:5px;
+    padding:8px 2px;
+    border:none;
+    border-bottom:2px solid transparent;
+    transition:border-color .15s ease, color .15s ease;
+    white-space:nowrap;
+    font-size:15px;
+    font-weight:500;
+    letter-spacing:0.3px;
+    cursor:pointer;
+  }
+  .nav button:hover{ border-color:var(--gold-300); color:#fff; }
+  .nav .caret{font-size:10px; opacity:.8;}
+
+  .auth-actions{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-shrink:0;
+  }
+  .btn{
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:0.3px;
+    border-radius:8px;
+    padding:11px 20px;
+    border:1.5px solid transparent;
+    cursor:pointer;
+    transition:transform .12s ease, box-shadow .12s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn:active{ transform:translateY(1px); }
+  .btn-ghost{
+    background:transparent;
+    border-color:rgba(255,255,255,0.55);
+    color:#fff;
+  }
+  .btn-ghost:hover{ background:rgba(255,255,255,0.12); border-color:#fff; }
+  .btn-gold{
+    background:linear-gradient(180deg, var(--gold-300), var(--gold-400));
+    color:#4a2a0c;
+    box-shadow:0 8px 18px -8px rgba(227,180,88,0.7);
+  }
+  .btn-gold:hover{ box-shadow:0 10px 22px -6px rgba(227,180,88,0.85); }
+
+  /* ---------- Hero ---------- */
+  main{ max-width:1280px; margin:0 auto; padding:28px clamp(16px,4vw,48px) 64px; }
+  .hero{
+    display:grid;
+    grid-template-columns:1.65fr 1fr;
+    gap:22px;
+  }
+  @media (max-width:860px){ .hero{ grid-template-columns:1fr; } }
+
+  .promo{
+    position:relative;
+    border-radius:20px;
+    overflow:hidden;
+    min-height:340px;
+    background:
+      radial-gradient(circle at 78% 15%, rgba(227,180,88,0.35), transparent 45%),
+      linear-gradient(120deg, var(--red-950) 0%, var(--red-700) 55%, var(--red-600) 100%);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    box-shadow:var(--shadow);
+  }
+  .promo-copy{
+    position:relative;
+    z-index:2;
+    padding:40px clamp(24px,4vw,56px);
+    max-width:460px;
+  }
+  .promo-eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:12px; font-weight:700; letter-spacing:1.6px; text-transform:uppercase;
+    color:var(--gold-300);
+    margin-bottom:14px;
+  }
+  .promo-eyebrow::before{
+    content:""; width:22px; height:2px; background:var(--gold-300); display:inline-block;
+  }
+  .promo h1{
+    font-size:clamp(28px,3.4vw,40px);
+    line-height:1.08;
+    font-weight:700;
+    margin-bottom:14px;
+  }
+  .promo h1 span{ color:var(--gold-300); }
+  .promo p{
+    font-size:15px;
+    color:rgba(255,255,255,0.82);
+    line-height:1.6;
+    margin-bottom:22px;
+    max-width:380px;
+  }
+  .promo-cta{
+    display:inline-flex; align-items:center; gap:10px;
+    background:var(--gold-300);
+    color:#4a2a0c;
+    font-family:'Oswald',sans-serif;
+    font-weight:600; font-size:14px; letter-spacing:.3px;
+    padding:13px 24px; border-radius:9px; text-decoration:none;
+    box-shadow:0 10px 22px -8px rgba(227,180,88,0.7);
+    border:none; cursor:pointer;
+  }
+
+  .promo-art{
+    position:absolute; inset:0;
+    z-index:1;
+  }
+
+  /* ---------- Sidebar search ---------- */
+  .lookup{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:26px;
+    box-shadow:var(--shadow);
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+  .lookup h3{
+    font-size:15px;
+    letter-spacing:0.8px;
+    text-transform:uppercase;
+    color:var(--text);
+    font-weight:600;
+  }
+  .lookup select.field{
+    appearance:none;
+    width:100%;
+    display:flex; align-items:center; justify-content:space-between;
+    background:var(--cream-100) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%236f5457" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>') no-repeat right 14px center;
+    background-size:16px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:13px 40px 13px 16px;
+    font-size:14px;
+    color:var(--text);
+    font-family:inherit;
+    cursor:pointer;
+  }
+  .lookup-map{
+    flex:1;
+    min-height:110px;
+    border-radius:14px;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(147,21,31,0.10), transparent 55%),
+      repeating-linear-gradient(115deg, rgba(147,21,31,0.06) 0 2px, transparent 2px 22px);
+    border:1px dashed var(--line);
+  }
+  .lookup button.submit{
+    width:100%;
+    background:var(--ink-950);
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    padding:14px;
+    font-family:'Oswald',sans-serif;
+    font-weight:600; font-size:14px; letter-spacing:.4px;
+    cursor:pointer;
+  }
+  :root[data-theme="dark"] .lookup button.submit{ background:var(--gold-400); color:#3a2308; }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .lookup button.submit{ background:var(--gold-400); color:#3a2308; }
+  }
+
+  /* ---------- Live section ---------- */
+  .section-head{
+    display:flex; align-items:baseline; justify-content:space-between;
+    margin:52px 0 18px;
+  }
+  .section-head h2{ font-size:22px; font-weight:600; letter-spacing:.3px; }
+  .section-head .tag{
+    font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase;
+    color:var(--red-600); background:rgba(184,28,38,0.09);
+    padding:5px 10px; border-radius:6px; margin-left:10px;
+  }
+  .section-head button{
+    background:none; border:none; cursor:pointer;
+    font-size:13px; font-weight:600; color:var(--red-600); font-family:inherit;
+  }
+  .games{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(230px,1fr));
+    gap:14px;
+  }
+  .game-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:16px;
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .game-card .row{ display:flex; justify-content:space-between; font-size:13px; color:var(--text-muted); }
+  .game-card .live-dot{ display:inline-flex; align-items:center; gap:6px; color:var(--red-600); font-weight:700; }
+  .live-dot::before{
+    content:""; width:7px; height:7px; border-radius:50%; background:var(--red-600);
+    box-shadow:0 0 0 0 rgba(184,28,38,.6);
+    animation:pulse 1.6s infinite;
+  }
+  @media (prefers-reduced-motion: reduce){ .live-dot::before{ animation:none; } }
+  @keyframes pulse{
+    0%{ box-shadow:0 0 0 0 rgba(184,28,38,.5); }
+    70%{ box-shadow:0 0 0 8px rgba(184,28,38,0); }
+    100%{ box-shadow:0 0 0 0 rgba(184,28,38,0); }
+  }
+  .teams{ font-weight:600; font-size:15px; }
+  .odds{ display:flex; gap:8px; }
+  .odds button{
+    flex:1; text-align:center;
+    background:var(--cream-100);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:8px 4px;
+    font-variant-numeric:tabular-nums;
+    font-weight:700; font-size:14px;
+    cursor:pointer;
+    color:var(--text);
+    font-family:inherit;
+    transition:background .12s ease, border-color .12s ease;
+  }
+  .odds button:hover{ border-color:var(--red-600); }
+  .odds button.active{ background:var(--red-600); border-color:var(--red-600); color:#fff; }
+  .odds button small{ display:block; font-weight:500; font-size:10px; color:inherit; opacity:.75; text-transform:uppercase; }
+
+  footer{
+    border-top:1px solid var(--line);
+    margin-top:60px;
+    padding:26px clamp(16px,4vw,48px);
+    color:var(--text-muted);
+    font-size:13px;
+    text-align:center;
+  }
+
+  /* ---------- Modal ---------- */
+  .modal-overlay{
+    position:fixed; inset:0;
+    background:rgba(23,11,13,0.6);
+    backdrop-filter:blur(2px);
+    display:none;
+    align-items:center; justify-content:center;
+    padding:20px;
+    z-index:100;
+  }
+  .modal-overlay.open{ display:flex; }
+  .modal{
+    background:var(--surface);
+    width:min(960px, 100%);
+    max-height:92vh;
+    overflow:auto;
+    border-radius:22px;
+    display:grid;
+    grid-template-columns:1fr 1.1fr;
+    box-shadow:0 40px 80px -30px rgba(0,0,0,0.55);
+    position:relative;
+  }
+  @media (max-width:760px){ .modal{ grid-template-columns:1fr; } .modal-art{ min-height:320px !important; } }
+
+  .modal-close{
+    position:absolute; top:16px; right:16px;
+    width:34px; height:34px;
+    border-radius:50%;
+    border:none;
+    background:rgba(255,255,255,0.85);
+    color:var(--ink-950);
+    font-size:18px;
+    line-height:1;
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    z-index:5;
+  }
+
+  /* ---- prize / car panel ---- */
+  .modal-art{
+    position:relative;
+    overflow:hidden;
+    background:
+      radial-gradient(circle at 80% 8%, rgba(227,180,88,0.35), transparent 42%),
+      linear-gradient(165deg, var(--red-950) 0%, var(--red-700) 55%, var(--red-600) 100%);
+    min-height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding:26px 24px;
+  }
+  .prize-badge{
+    align-self:flex-start;
+    display:inline-flex; align-items:center; gap:7px;
+    background:rgba(0,0,0,0.28);
+    border:1px solid rgba(227,180,88,0.5);
+    color:var(--gold-300);
+    font-size:11px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase;
+    padding:7px 12px; border-radius:999px;
+  }
+  .prize-badge::before{ content:"🏁"; font-size:12px; }
+  .car-stage{
+    position:relative;
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:6px -6px;
+  }
+  .car-stage svg{ width:100%; height:auto; max-width:340px; filter:drop-shadow(0 18px 26px rgba(0,0,0,0.45)); }
+  .sparkle{ animation:twinkle 2.4s ease-in-out infinite; transform-origin:center; }
+  .sparkle.s2{ animation-delay:.6s; }
+  .sparkle.s3{ animation-delay:1.2s; }
+  @keyframes twinkle{
+    0%,100%{ opacity:.25; transform:scale(0.7); }
+    50%{ opacity:1; transform:scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce){ .sparkle{ animation:none; opacity:.8; } }
+
+  .prize-copy{ color:#fff; }
+  .prize-copy h3{
+    font-size:19px; font-weight:600; line-height:1.25; margin-bottom:6px;
+  }
+  .prize-copy h3 span{ color:var(--gold-300); }
+  .prize-copy p{
+    font-size:12.5px; color:rgba(255,255,255,0.78); line-height:1.55; margin:0 0 14px;
+    max-width:300px;
+  }
+  .wordmark{
+    color:#fff;
+    font-family:'Oswald',sans-serif;
+    font-size:15px;
+    font-weight:600;
+    letter-spacing:2px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .wordmark .az{ color:var(--gold-300); }
+
+  .modal-form{
+    padding:40px 38px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+  .modal-form h2{
+    font-size:26px;
+    font-weight:600;
+    color:var(--text);
+  }
+  .modal-sub{
+    font-size:14px;
+    color:var(--text-muted);
+    margin-top:-8px;
+  }
+  .modal-sub button.link{
+    background:none; border:none; padding:0; cursor:pointer;
+    color:var(--red-600); font-weight:700; font-size:14px; font-family:inherit;
+    text-decoration:underline;
+  }
+  .field-group{ display:flex; flex-direction:column; gap:7px; }
+  .field-group .label-row{ display:flex; justify-content:space-between; font-size:13px; font-weight:600; color:var(--text); }
+  .field-group .label-row button.link-sm{
+    background:none; border:none; padding:0; cursor:pointer; font-family:inherit;
+    color:var(--red-600); font-weight:600; font-size:13px;
+  }
+  .method-tabs{ display:flex; gap:8px; margin-bottom:16px; }
+  .method-tab{
+    flex:1; background:var(--cream-100); border:1px solid var(--line); border-radius:8px;
+    padding:10px; font-size:12.5px; font-weight:600; color:var(--text-muted);
+    cursor:pointer; font-family:'Manrope',sans-serif;
+  }
+  .method-tab.active{ border-color:var(--red-600); background:rgba(184,28,38,0.06); color:var(--red-600); }
+  .field-2col{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:480px){ .field-2col{ grid-template-columns:1fr; } }
+
+  .input-wrap{ position:relative; }
+  input[type="text"], input[type="tel"], input[type="password"]{
+    width:100%;
+    background:var(--cream-100);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:13px 14px;
+    font-size:14px;
+    color:var(--text);
+    font-family:'Manrope',sans-serif;
+    outline:none;
+    transition:border-color .15s ease;
+  }
+  input::placeholder{ color:var(--text-muted); }
+  input:focus{ border-color:var(--red-600); }
+  .eye-toggle{
+    position:absolute; right:12px; top:50%; transform:translateY(-50%);
+    background:none; border:none; cursor:pointer; color:var(--text-muted);
+    display:flex;
+  }
+  .eye-toggle:focus-visible, .btn:focus-visible, .lookup button:focus-visible, .link:focus-visible, .link-sm:focus-visible{
+    outline:2px solid var(--red-600); outline-offset:2px;
+  }
+
+  .terms{
+    display:flex; align-items:flex-start; gap:10px;
+    font-size:12.5px; color:var(--text-muted); line-height:1.5;
+  }
+  .terms button.inline-link{
+    background:none; border:none; padding:0; cursor:pointer; font-family:inherit;
+    color:var(--red-600); text-decoration:underline; font-size:12.5px;
+  }
+  .terms input{ margin-top:3px; accent-color:var(--red-600); }
+
+  .submit-btn{
+    background:var(--ink-950);
+    color:#fff;
+    border:none;
+    border-radius:999px;
+    padding:16px;
+    font-family:'Oswald',sans-serif;
+    font-size:15px; font-weight:600; letter-spacing:.4px;
+    cursor:pointer;
+    margin-top:4px;
+  }
+  :root[data-theme="dark"] .submit-btn{ background:var(--gold-400); color:#3a2308; }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .submit-btn{ background:var(--gold-400); color:#3a2308; }
+  }
+
+  #loginForm{ display:none; }
+
+  /* ---- legal info modal ---- */
+  .info-overlay{
+    position:fixed; inset:0; background:rgba(23,11,13,0.55);
+    display:none; align-items:center; justify-content:center; padding:20px; z-index:110;
+  }
+  .info-overlay.open{ display:flex; }
+  .info-box{
+    background:var(--surface); border-radius:16px; max-width:480px; width:100%;
+    padding:28px; box-shadow:0 30px 60px -20px rgba(0,0,0,0.5);
+  }
+  .info-box h3{ font-size:18px; margin-bottom:10px; }
+  .info-box p{ font-size:13.5px; line-height:1.6; color:var(--text-muted); margin:0 0 18px; }
+  .info-box button{
+    background:var(--ink-950); color:#fff; border:none; border-radius:8px;
+    padding:10px 18px; font-family:'Oswald',sans-serif; font-weight:600; cursor:pointer;
+  }
+
+  /* ---- toast ---- */
+  .toast{
+    position:fixed; left:50%; bottom:26px; transform:translate(-50%, 12px);
+    background:var(--ink-950); color:#fff; padding:12px 20px; border-radius:999px;
+    font-size:13.5px; font-weight:600; box-shadow:0 12px 28px -10px rgba(0,0,0,0.5);
+    opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease;
+    z-index:200; white-space:nowrap;
+  }
+  .toast.show{ opacity:1; transform:translate(-50%, 0); }
+
+  /* ---- account widget (logged-in header) ---- */
+  .account{ position:relative; display:none; }
+  .account.show{ display:block; }
+  .account-btn{
+    display:flex; align-items:center; gap:10px;
+    background:rgba(0,0,0,0.22);
+    border:1px solid rgba(255,255,255,0.3);
+    color:#fff;
+    border-radius:999px;
+    padding:8px 8px 8px 16px;
+    cursor:pointer;
+    font-family:'Oswald',sans-serif;
+    font-weight:600; font-size:14px;
+    font-variant-numeric:tabular-nums;
+  }
+  .account-btn .avatar{
+    width:28px; height:28px; border-radius:50%;
+    background:var(--gold-300); color:#4a2a0c;
+    display:flex; align-items:center; justify-content:center;
+    font-size:14px;
+  }
+  .account-menu{
+    position:absolute; top:calc(100% + 10px); right:0;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:14px;
+    min-width:220px;
+    box-shadow:0 24px 50px -18px rgba(0,0,0,0.4);
+    padding:8px;
+    display:none;
+    z-index:30;
+  }
+  .account-menu.open{ display:block; }
+  .account-menu button{
+    width:100%; text-align:left;
+    background:none; border:none; cursor:pointer;
+    padding:11px 12px; border-radius:9px;
+    font-size:14px; color:var(--text); font-family:'Manrope',sans-serif;
+  }
+  .account-menu button:hover{ background:var(--cream-100); }
+  .account-menu button.danger{ color:var(--red-600); }
+  .account-menu hr{ border:none; border-top:1px solid var(--line); margin:6px 4px; }
+
+  /* ---- top-up modal ---- */
+  .topup-modal{
+    background:var(--surface); border-radius:20px; width:min(420px,100%);
+    padding:30px 28px; position:relative;
+    box-shadow:0 40px 80px -30px rgba(0,0,0,0.55);
+  }
+  .topup-modal h2{ font-size:22px; font-weight:600; text-align:center; margin-bottom:22px; }
+  .topup-tabs{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:18px; }
+  .topup-tab{
+    display:flex; flex-direction:column; align-items:center; gap:6px;
+    border:1.5px solid var(--line); border-radius:12px;
+    padding:16px 10px; background:var(--cream-100);
+    cursor:pointer; font-size:13px; font-weight:600; color:var(--text-muted);
+  }
+  .topup-tab .ic{ font-size:20px; }
+  .topup-tab.active{ border-color:var(--red-600); background:rgba(184,28,38,0.06); color:var(--red-600); }
+  .topup-warning{ font-size:12.5px; color:var(--red-600); margin:0 0 14px; line-height:1.5; }
+  .topup-note{ font-size:12px; color:var(--text-muted); line-height:1.6; margin:14px 0 20px; }
+  .topup-submit{
+    width:100%; background:var(--red-600); color:#fff; border:none; border-radius:999px;
+    padding:15px; font-family:'Oswald',sans-serif; font-weight:600; font-size:14.5px;
+    cursor:pointer;
+  }
+
+  /* ---- neutral redirect / result screen ---- */
+  .redirect-modal{
+    background:var(--surface); border-radius:20px; width:min(380px,100%);
+    padding:40px 30px; text-align:center; position:relative;
+    box-shadow:0 40px 80px -30px rgba(0,0,0,0.55);
+  }
+  .redirect-amount{
+    font-family:'Oswald',sans-serif; font-size:26px; font-weight:700;
+    font-variant-numeric:tabular-nums; margin-bottom:18px;
+  }
+  .redirect-spinner{
+    width:44px; height:44px; border-radius:50%;
+    border:4px solid var(--line); border-top-color:var(--red-600);
+    margin:0 auto 18px; animation:spin 0.9s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce){ .redirect-spinner{ animation:none; } }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .redirect-status{ font-size:14.5px; color:var(--text-muted); }
+  .redirect-result{ display:none; }
+  .redirect-result.show{ display:block; }
+  .redirect-result .icon{ font-size:34px; margin-bottom:10px; }
+  .redirect-result h3{ font-size:18px; margin-bottom:8px; }
+  .redirect-result p{ font-size:13.5px; color:var(--text-muted); line-height:1.55; margin-bottom:20px; }
+  .redirect-result button{
+    background:var(--ink-950); color:#fff; border:none; border-radius:999px;
+    padding:12px 26px; font-family:'Oswald',sans-serif; font-weight:600; cursor:pointer;
+  }
+
+  /* ---- campaigns ---- */
+  .campaign-tabs{ display:flex; gap:26px; border-bottom:1px solid var(--line); margin-bottom:22px; }
+  .campaign-tab{
+    background:none; border:none; cursor:pointer;
+    padding:0 0 14px; font-family:'Oswald',sans-serif; font-weight:600; font-size:15px;
+    color:var(--text-muted); border-bottom:2px solid transparent; margin-bottom:-1px;
+  }
+  .campaign-tab.active{ color:var(--red-600); border-color:var(--red-600); }
+  .campaign-list{ display:flex; flex-direction:column; gap:30px; }
+  .campaign-empty{ color:var(--text-muted); font-size:14px; padding:20px 0; }
+  .campaign-card{
+    display:grid; grid-template-columns:340px 1fr; gap:28px; align-items:center;
+    background:var(--surface); border:1px solid var(--line); border-radius:18px; overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  @media (max-width:640px){ .campaign-card{ grid-template-columns:1fr; } }
+  .campaign-banner{
+    position:relative; min-height:170px; display:flex; align-items:center; padding:22px;
+    color:#fff; overflow:hidden;
+  }
+  .banner-deposit{
+    background:
+      radial-gradient(circle at 85% 20%, rgba(227,180,88,0.30), transparent 50%),
+      linear-gradient(135deg, var(--red-950), var(--red-700) 70%);
+  }
+  .banner-medal{
+    position:absolute; right:16px; top:16px; width:44px; height:44px; border-radius:50%;
+    background:rgba(227,180,88,0.18); border:1.5px solid var(--gold-300);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Oswald',sans-serif; font-weight:700; color:var(--gold-300); font-size:18px;
+  }
+  .banner-copy{ display:flex; flex-direction:column; gap:2px; }
+  .banner-amount{ font-family:'Oswald',sans-serif; font-size:34px; font-weight:700; color:var(--gold-300); line-height:1; }
+  .banner-amount small{ font-size:14px; font-weight:600; vertical-align:middle; margin-left:2px; }
+  .banner-bonus{ font-family:'Oswald',sans-serif; font-size:26px; font-weight:700; }
+  .banner-cta-line{ font-size:12.5px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:rgba(255,255,255,0.85); margin-top:6px; }
+  .banner-vip{
+    background:
+      radial-gradient(circle at 20% 20%, rgba(227,180,88,0.22), transparent 50%),
+      linear-gradient(135deg, var(--ink-950), var(--ink-800) 75%);
+    justify-content:space-between;
+  }
+  .banner-vip-title{ font-family:'Oswald',sans-serif; font-size:26px; font-weight:700; color:var(--gold-300); line-height:1.05; }
+  .banner-percent{ font-family:'Oswald',sans-serif; font-size:40px; font-weight:700; color:#fff; }
+  .banner-percent small{ font-size:18px; }
+  .campaign-body{ padding:20px 26px 20px 0; }
+  @media (max-width:640px){ .campaign-body{ padding:0 22px 22px; } }
+  .campaign-body h3{ font-size:20px; font-weight:600; margin-bottom:16px; }
+  .campaign-btn{
+    background:var(--red-600); color:#fff; border:none; border-radius:9px;
+    padding:13px 24px; font-family:'Oswald',sans-serif; font-weight:600; font-size:14px;
+    cursor:pointer;
+  }
+  .campaign-btn:hover{ background:var(--red-700); }
+
+  /* ---- ticket check ---- */
+  #ticketSection{ margin:56px 0; }
+  #ticketSection.shown{ display:flex; justify-content:center; }
+  .ticket-card{
+    max-width:640px; width:100%; text-align:center;
+    background:var(--surface); border:1px solid var(--line); border-radius:18px;
+    padding:44px clamp(20px,4vw,48px); box-shadow:var(--shadow);
+  }
+  .ticket-card h2{ font-size:20px; font-weight:600; letter-spacing:.3px; margin-bottom:18px; }
+  .ticket-card p{ font-size:14px; color:var(--text-muted); line-height:1.6; margin:0 0 22px; }
+  .ticket-card input[type="text"]{ text-align:center; font-size:15px; letter-spacing:2px; }
+  .ticket-security-label{ font-size:13px; font-weight:600; color:var(--text); margin:22px 0 10px !important; }
+  .captcha-box{
+    display:inline-flex; align-items:center; gap:10px;
+    border:1px solid var(--line); border-radius:10px; padding:12px 16px;
+    background:var(--cream-100); cursor:pointer; margin:0 auto; position:relative;
+  }
+  .captcha-box input{ position:absolute; opacity:0; width:18px; height:18px; margin:0; cursor:pointer; }
+  .captcha-check{
+    width:20px; height:20px; border-radius:5px; border:1.5px solid var(--text-muted);
+    background:var(--surface); display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .captcha-box input:checked + .captcha-check{ background:var(--red-600); border-color:var(--red-600); }
+  .captcha-box input:checked + .captcha-check::after{ content:"✓"; color:#fff; font-size:13px; font-weight:700; }
+  .captcha-text{ font-size:14px; color:var(--text); }
+  .captcha-badge{ font-size:10px; color:var(--text-muted); border-left:1px solid var(--line); padding-left:10px; line-height:1.3; max-width:80px; text-align:left; }
+  .ticket-submit{
+    display:block; margin:26px auto 0; background:var(--ink-950); color:#fff; border:none; border-radius:999px;
+    padding:14px 34px; font-family:'Oswald',sans-serif; font-weight:600; font-size:14.5px; cursor:pointer;
+  }
+
+  /* ---- app modal ---- */
+  .app-modal{
+    background:var(--surface); border-radius:20px; width:min(420px,100%);
+    padding:30px 28px 8px; position:relative; box-shadow:0 40px 80px -30px rgba(0,0,0,0.55);
+  }
+  .app-head{ display:flex; align-items:center; gap:14px; margin-bottom:20px; }
+  .app-icon{
+    width:56px; height:56px; border-radius:14px; flex-shrink:0;
+    background:linear-gradient(160deg, var(--red-700), var(--red-950));
+    display:flex; align-items:center; justify-content:center;
+  }
+  .app-meta h3{ font-size:16px; font-weight:600; margin-bottom:2px; }
+  .app-meta span{ font-size:12.5px; color:var(--text-muted); }
+  .app-stats{ display:flex; justify-content:space-between; text-align:center; margin-bottom:20px; }
+  .app-stats div{ display:flex; flex-direction:column; gap:3px; flex:1; border-right:1px solid var(--line); }
+  .app-stats div:last-child{ border-right:none; }
+  .app-stats strong{ font-family:'Oswald',sans-serif; font-size:14px; font-weight:600; }
+  .app-stats span{ font-size:11px; color:var(--text-muted); }
+  .app-install{
+    width:100%; background:var(--red-600); color:#fff; border:none; border-radius:10px;
+    padding:13px; font-family:'Oswald',sans-serif; font-weight:600; font-size:14.5px; cursor:pointer;
+    margin-bottom:20px; transition:background .15s ease;
+  }
+  .app-install[disabled]{ background:var(--ink-500); cursor:default; }
+  .app-screens{ display:flex; gap:10px; overflow-x:auto; margin:0 -28px; padding:0 28px 22px; }
+  .app-screen{
+    flex:0 0 118px; height:196px; border-radius:14px; position:relative; overflow:hidden;
+    display:flex; flex-direction:column; padding:9px;
+  }
+  .screen-a{ background:linear-gradient(160deg, var(--red-950), var(--red-600)); }
+  .screen-b{ background:linear-gradient(160deg, var(--ink-950), var(--red-700)); }
+  .screen-c{ background:linear-gradient(160deg, var(--red-700), var(--red-950)); }
+  .app-screen .scr-status{ display:flex; justify-content:space-between; font-size:8px; color:rgba(255,255,255,0.65); margin-bottom:7px; }
+  .app-screen .scr-card{
+    background:rgba(255,255,255,0.14); border-radius:7px; padding:6px 7px;
+    font-size:8.5px; color:#fff; font-weight:600; margin-bottom:7px;
+  }
+  .app-screen .scr-icons{ display:flex; gap:5px; margin-bottom:auto; }
+  .app-screen .scr-icons span{
+    width:22px; height:22px; border-radius:50%; background:rgba(255,255,255,0.16);
+    display:flex; align-items:center; justify-content:center; font-size:11px;
+  }
+  .screen-tag{ color:#fff; font-family:'Oswald',sans-serif; font-weight:700; font-size:12.5px; line-height:1.22; margin-top:8px; }
+
+  /* ---- app-install splash (auto-shown on load) ---- */
+  .splash-overlay{
+    position:fixed; inset:0; background:rgba(23,11,13,0.6); backdrop-filter:blur(2px);
+    display:none; align-items:center; justify-content:center; padding:20px; z-index:120;
+  }
+  .splash-overlay.open{ display:flex; }
+  .splash-modal{
+    background:var(--surface); border-radius:22px; width:min(760px,100%);
+    display:grid; grid-template-columns:300px 1fr; overflow:hidden; position:relative;
+    box-shadow:0 44px 90px -30px rgba(0,0,0,0.6);
+  }
+  @media (max-width:640px){ .splash-modal{ grid-template-columns:1fr; } .splash-stage{ min-height:260px !important; } }
+  .splash-stage{
+    position:relative; overflow:hidden; min-height:100%;
+    background:
+      radial-gradient(circle at 20% 15%, rgba(227,180,88,0.20), transparent 45%),
+      linear-gradient(165deg, var(--red-950), var(--red-700) 80%);
+    display:flex; align-items:center; justify-content:center; padding:30px 20px;
+  }
+  .splash-stage .decor{ position:absolute; font-size:64px; opacity:0.12; }
+  .splash-stage .decor.d1{ top:10%; left:8%; }
+  .splash-stage .decor.d2{ bottom:8%; right:10%; }
+  .phone-frame{
+    width:186px; height:378px; background:#151015; border-radius:32px; padding:9px;
+    box-shadow:0 24px 50px -12px rgba(0,0,0,0.55); position:relative; z-index:2;
+  }
+  .phone-notch{
+    position:absolute; top:9px; left:50%; transform:translateX(-50%);
+    width:64px; height:16px; background:#151015; border-radius:0 0 10px 10px; z-index:3;
+  }
+  .phone-screen{
+    background:linear-gradient(165deg, var(--red-800), var(--red-950));
+    border-radius:24px; height:100%; padding:16px 12px 12px;
+    display:flex; flex-direction:column; gap:10px; overflow:hidden; position:relative;
+  }
+  .phone-status{ display:flex; justify-content:space-between; font-size:9px; color:rgba(255,255,255,0.8); }
+  .phone-balance{
+    align-self:flex-end; background:rgba(255,255,255,0.16); border-radius:20px;
+    padding:4px 10px; font-size:9.5px; color:#fff; font-weight:600;
+  }
+  .phone-banner{
+    background:linear-gradient(135deg, var(--gold-300), var(--gold-400));
+    border-radius:14px; padding:16px 10px; text-align:center; color:#4a2a0c;
+  }
+  .phone-banner strong{ display:block; font-family:'Oswald',sans-serif; font-weight:800; font-size:19px; letter-spacing:.5px; }
+  .phone-banner span{ display:block; font-size:10px; font-weight:700; margin-top:3px; }
+  .phone-tiles{ display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+  .phone-tile{ background:rgba(255,255,255,0.12); border-radius:10px; padding:9px; text-align:center; color:#fff; font-size:9.5px; font-weight:600; }
+  .phone-tile em{ display:block; font-style:normal; font-family:'Oswald',sans-serif; font-size:13px; color:var(--gold-300); margin-top:2px; }
+  .phone-footer{
+    margin-top:auto; background:rgba(0,0,0,0.28); border-radius:10px; padding:8px 10px;
+    display:flex; justify-content:space-between; align-items:center; color:#fff; font-size:10px; font-weight:700;
+  }
+  .splash-copy{ padding:36px clamp(20px,4vw,44px); display:flex; flex-direction:column; justify-content:center; gap:16px; }
+  .splash-copy h2{ font-size:22px; font-weight:600; line-height:1.28; color:var(--text); }
+  .splash-copy p{ font-size:14px; line-height:1.65; color:var(--text-muted); margin:0; }
+  .splash-cta{
+    align-self:flex-start; display:inline-flex; align-items:center; gap:12px;
+    background:#1aa05c; color:#fff; border:none; border-radius:999px;
+    padding:14px 24px; font-family:'Oswald',sans-serif; font-weight:600; font-size:14.5px; cursor:pointer;
+    box-shadow:0 12px 26px -10px rgba(26,160,92,0.55);
+  }
+  .splash-cta .arrow{
+    width:22px; height:22px; border-radius:50%; background:rgba(255,255,255,0.25);
+    display:flex; align-items:center; justify-content:center; font-size:12px;
+  }
+
+  /* ---- download indicator (browser-style download shelf item) ---- */
+  .download-indicator{
+    position:fixed; top:16px; right:16px; width:290px;
+    background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    padding:13px 14px; box-shadow:0 16px 32px -14px rgba(0,0,0,0.4);
+    opacity:0; transform:translateY(-10px); pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease;
+    z-index:150;
+  }
+  .download-indicator.show{ opacity:1; transform:translateY(0); }
+  .dl-row{ display:flex; align-items:center; gap:10px; }
+  .dl-file-icon{
+    width:34px; height:34px; border-radius:8px; flex-shrink:0;
+    background:linear-gradient(160deg, var(--red-700), var(--red-950));
+    display:flex; align-items:center; justify-content:center; font-size:15px; color:var(--gold-300);
+  }
+  .dl-info{ flex:1; min-width:0; }
+  .dl-name{ font-size:12.5px; font-weight:600; color:var(--text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .dl-status{ font-size:11px; color:var(--text-muted); margin-top:2px; font-variant-numeric:tabular-nums; }
+  .dl-progress-track{ height:4px; background:var(--line); border-radius:999px; margin-top:9px; overflow:hidden; }
+  .dl-progress-bar{ height:100%; width:0%; background:var(--red-600); border-radius:999px; }
+  .dl-progress-bar.done{ background:#2f9e57; }
+  @media (prefers-reduced-motion: reduce){ .dl-progress-bar{ transition:none !important; } }
+
+  /* ---- canlı yayım (match tracker simulation, not real video) ---- */
+  .stream-modal{
+    background:#0d0d10; border-radius:20px; width:min(560px,100%);
+    overflow:hidden; position:relative; box-shadow:0 40px 80px -30px rgba(0,0,0,0.6); color:#fff;
+  }
+  .stream-header{ display:flex; align-items:center; gap:10px; padding:16px 20px; background:rgba(255,255,255,0.05); }
+  .live-pill{
+    background:var(--red-600); color:#fff; font-size:11px; font-weight:700;
+    padding:4px 10px; border-radius:999px; letter-spacing:.5px; flex-shrink:0;
+  }
+  .stream-league{ font-size:12.5px; color:rgba(255,255,255,0.6); }
+  .stream-pitch{
+    position:relative; height:210px; margin:0 20px; border-radius:14px; overflow:hidden;
+    background:linear-gradient(160deg, #1c4d2e, #103522);
+  }
+  .pitch-lines{ position:absolute; inset:10px; border:2px solid rgba(255,255,255,0.32); border-radius:6px; }
+  .pitch-lines::before{ content:""; position:absolute; top:50%; left:0; right:0; height:2px; background:rgba(255,255,255,0.32); }
+  .pitch-lines::after{
+    content:""; position:absolute; top:50%; left:50%; width:56px; height:56px;
+    border:2px solid rgba(255,255,255,0.32); border-radius:50%; transform:translate(-50%,-50%);
+  }
+  .team-badge{
+    position:absolute; width:26px; height:26px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Oswald',sans-serif; font-weight:700; font-size:12px; color:#fff;
+  }
+  .team-badge.home{ background:var(--red-600); top:38%; left:18%; }
+  .team-badge.away{ background:#2c4a7c; top:58%; right:18%; }
+  .stream-ball{
+    position:absolute; width:10px; height:10px; border-radius:50%; background:#fff;
+    box-shadow:0 0 0 1px rgba(0,0,0,0.25); top:50%; left:50%;
+    animation:ballMove 6s ease-in-out infinite;
+  }
+  @keyframes ballMove{
+    0%{ transform:translate(-50%,-50%); }
+    20%{ transform:translate(58px,-24px); }
+    40%{ transform:translate(-78px,8px); }
+    60%{ transform:translate(38px,42px); }
+    80%{ transform:translate(-42px,-30px); }
+    100%{ transform:translate(-50%,-50%); }
+  }
+  @media (prefers-reduced-motion: reduce){ .stream-ball{ animation:none; } }
+  .stream-scoreboard{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 20px; font-family:'Oswald',sans-serif; font-weight:600;
+  }
+  .stream-scoreboard .team{ display:flex; align-items:center; gap:8px; font-size:13px; }
+  .stream-scoreboard .badge{
+    width:20px; height:20px; border-radius:50%; background:rgba(255,255,255,0.15);
+    display:flex; align-items:center; justify-content:center; font-size:10px;
+  }
+  .stream-scoreboard .score{ font-size:22px; font-variant-numeric:tabular-nums; }
+  .stream-scoreboard .minute{ font-size:12px; color:var(--gold-300); }
+  .stream-feed{
+    max-height:110px; overflow-y:auto; padding:0 20px 16px;
+    display:flex; flex-direction:column-reverse; gap:6px; font-size:12.5px; color:rgba(255,255,255,0.75);
+  }
+  .stream-feed div{ border-left:2px solid var(--red-600); padding-left:8px; }
+  .stream-disclaimer{
+    padding:12px 20px 18px; font-size:11px; color:rgba(255,255,255,0.42); margin:0;
+    border-top:1px solid rgba(255,255,255,0.08);
+  }
+
+  /* ---- nav dropdowns (İdman / Digər) ---- */
+  .nav-item{ position:relative; }
+  .nav-dropdown{
+    position:absolute; top:calc(100% + 10px); left:0;
+    background:var(--red-700);
+    border-radius:12px;
+    min-width:200px;
+    box-shadow:0 24px 46px -16px rgba(0,0,0,0.5);
+    padding:8px;
+    display:none;
+    z-index:40;
+  }
+  .nav-dropdown.open{ display:block; }
+  .nav-dropdown button{
+    width:100%; text-align:left;
+    background:none; border:none; color:#fff;
+    padding:11px 13px; border-radius:8px;
+    font-size:14px; font-weight:500; font-family:'Manrope',sans-serif;
+    cursor:pointer;
+  }
+  .nav-dropdown button:hover{ background:rgba(255,255,255,0.14); }
+
+  /* ---- sections hidden until their nav item is clicked ---- */
+  .toggle-section{ display:none; }
+  .toggle-section.shown{ display:block; }
+
+  /* ---- oyun nəticələri (results table) ---- */
+  #resultsSection{ margin:52px 0; }
+  .results-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:18px;
+    padding:30px clamp(16px,3vw,34px); box-shadow:var(--shadow);
+  }
+  .results-title{ display:flex; align-items:center; gap:18px; justify-content:center; margin-bottom:26px; }
+  .results-title::before, .results-title::after{ content:""; height:1px; background:var(--line); flex:1; max-width:180px; }
+  .results-title h2{ font-size:19px; font-weight:600; letter-spacing:.5px; white-space:nowrap; }
+  .results-filters{ display:flex; flex-wrap:wrap; gap:12px; margin-bottom:22px; }
+  .results-filters select{
+    appearance:none;
+    background:var(--cream-100) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%236f5457" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>') no-repeat right 12px center;
+    background-size:14px;
+    border:1px solid var(--line); border-radius:9px;
+    padding:10px 34px 10px 14px;
+    font-size:13.5px; color:var(--text); font-family:inherit; cursor:pointer;
+    min-width:150px; flex:1 1 150px; max-width:220px;
+  }
+  .results-table-wrap{ overflow-x:auto; }
+  table.results-table{ width:100%; border-collapse:collapse; font-size:13.5px; min-width:720px; }
+  .results-table th{
+    text-align:left; font-size:11px; letter-spacing:.6px; text-transform:uppercase;
+    color:var(--text-muted); padding:10px 12px; border-bottom:2px solid var(--red-600); white-space:nowrap;
+  }
+  .results-table td{ padding:12px; border-bottom:1px solid var(--line); white-space:nowrap; color:var(--text); }
+  .results-table td.event{ white-space:normal; min-width:220px; color:var(--red-600); font-weight:600; }
+  .results-table td.score{ font-variant-numeric:tabular-nums; text-align:center; }
+  .results-empty{ padding:34px; text-align:center; color:var(--text-muted); font-size:14px; }
+
+  /* ---- generic content modal (İdman / Digər items) ---- */
+  .content-modal{
+    background:var(--surface); border-radius:20px; width:min(680px,100%);
+    max-height:88vh; overflow:auto; position:relative;
+    box-shadow:0 40px 80px -30px rgba(0,0,0,0.55);
+  }
+  .content-hero{
+    padding:32px 34px 26px; color:#fff; display:flex; align-items:center; gap:16px;
+    background:
+      radial-gradient(circle at 85% 10%, rgba(227,180,88,0.28), transparent 45%),
+      linear-gradient(135deg, var(--red-950), var(--red-700) 75%);
+  }
+  .content-hero .ic{
+    width:52px; height:52px; border-radius:14px; flex-shrink:0;
+    background:rgba(255,255,255,0.14);
+    display:flex; align-items:center; justify-content:center; font-size:24px;
+  }
+  .content-hero h2{ font-size:22px; font-weight:600; }
+  .content-hero p{ font-size:13px; color:rgba(255,255,255,0.8); margin-top:4px; }
+  .content-body{ padding:26px 34px 34px; display:flex; flex-direction:column; gap:18px; }
+  .content-body p{ font-size:14px; line-height:1.65; color:var(--text-muted); margin:0; }
+  .content-body h4{ font-size:14px; font-weight:600; color:var(--text); }
+  .content-highlights{ display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; }
+  .content-highlights div{ background:var(--cream-100); border:1px solid var(--line); border-radius:10px; padding:14px; font-size:12.5px; color:var(--text-muted); }
+  .content-highlights strong{ display:block; font-family:'Oswald',sans-serif; font-size:15px; color:var(--text); margin-bottom:3px; }
+
+  /* faq */
+  .faq-list{ display:flex; flex-direction:column; gap:10px; }
+  .faq-item{ border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .faq-q{
+    width:100%; text-align:left; background:var(--cream-100); border:none;
+    padding:14px 16px; font-size:14px; font-weight:600; color:var(--text); cursor:pointer;
+    display:flex; justify-content:space-between; align-items:center; gap:10px; font-family:inherit;
+  }
+  .faq-q .chevron{ transition:transform .15s ease; font-size:11px; color:var(--text-muted); flex-shrink:0; }
+  .faq-item.open .faq-q .chevron{ transform:rotate(180deg); }
+  .faq-a{ max-height:0; overflow:hidden; transition:max-height .2s ease; }
+  .faq-a p{ font-size:13.5px; color:var(--text-muted); line-height:1.6; padding:14px 16px; margin:0; }
+  .faq-item.open .faq-a{ max-height:260px; }
+
+  /* stats */
+  .stat-tiles{ display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:12px; }
+  .stat-tile{ background:var(--cream-100); border:1px solid var(--line); border-radius:10px; padding:14px; text-align:center; }
+  .stat-tile strong{ display:block; font-family:'Oswald',sans-serif; font-size:20px; font-weight:600; color:var(--red-600); }
+  .stat-tile span{ font-size:11px; color:var(--text-muted); }
+  .bar-chart{ display:flex; align-items:flex-end; gap:10px; height:120px; padding-bottom:22px; position:relative; }
+  .bar-chart .bar{ flex:1; background:linear-gradient(180deg, var(--red-500), var(--red-700)); border-radius:5px 5px 0 0; position:relative; min-height:4px; }
+  .bar-chart .bar span{ position:absolute; bottom:-20px; left:0; right:0; text-align:center; font-size:10px; color:var(--text-muted); }
+  .bar-chart .bar em{ position:absolute; top:-18px; left:0; right:0; text-align:center; font-style:normal; font-size:11px; font-weight:700; color:var(--text); }
+
+  /* blog */
+  .blog-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; }
+  .blog-card{ background:var(--cream-100); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .blog-tag{ font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--red-600); }
+  .blog-card h4{ font-size:14.5px; margin:8px 0 6px; }
+  .blog-card p{ font-size:12.5px; }
+
+  /* posters */
+  .poster-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+  .poster{ border-radius:12px; min-height:130px; display:flex; align-items:flex-end; padding:12px; color:#fff; font-family:'Oswald',sans-serif; font-weight:700; font-size:13px; line-height:1.25; }
+
+  /* outlets */
+  .outlet-list{ display:flex; flex-direction:column; gap:10px; }
+  .outlet-row{ display:flex; justify-content:space-between; gap:12px; background:var(--cream-100); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+  .outlet-row strong{ display:block; font-size:14px; }
+  .outlet-row span{ color:var(--text-muted); font-size:12px; }
+  .outlet-row .hours{ text-align:right; font-size:12px; color:var(--red-600); font-weight:600; white-space:nowrap; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <button class="brand" id="homeBtn" type="button">UDUŞ<span class="az">.AZ</span></button>
+    <nav class="nav">
+      <div class="nav-item" id="idmanWrap">
+        <button type="button" id="idmanBtn">İdman <span class="caret">▾</span></button>
+        <div class="nav-dropdown" id="idmanDropdown">
+          <button type="button" data-content="kiberidman">Kiberidman</button>
+          <button type="button" data-content="tazi">Tazı yarışları</button>
+          <button type="button" data-content="idman">İdman</button>
+          <button type="button" data-content="nard">Uduş Nard</button>
+          <button type="button" data-content="1x2">1x2</button>
+        </div>
+      </div>
+      <button type="button" id="navResults">Nəticələr</button>
+      <button type="button" id="navCampaigns">Kampaniyalar</button>
+      <button type="button" id="navStream">Canlı Yayım</button>
+      <button type="button" id="navTicket">Bileti Yoxla</button>
+      <div class="nav-item" id="digerWrap">
+        <button type="button" id="digerBtn">Digər <span class="caret">▾</span></button>
+        <div class="nav-dropdown" id="digerDropdown">
+          <button type="button" data-content="statistika">Statistika</button>
+          <button type="button" data-content="blog">Blog</button>
+          <button type="button" data-content="posterler">Posterlər</button>
+          <button type="button" data-content="menteqeler">Məntəqələr</button>
+          <button type="button" data-content="suallariniz">Suallarınız</button>
+          <button type="button" data-content="haqqimizda">Haqqımızda</button>
+        </div>
+      </div>
+      <button type="button" id="navApp">📱 Tətbiqi Yüklə</button>
+    </nav>
+    <div class="auth-actions" id="authActions">
+      <button class="btn btn-ghost" id="loginBtn" type="button">Giriş</button>
+      <button class="btn btn-gold" id="registerBtn" type="button">Qeydiyyat</button>
+    </div>
+
+    <div class="account" id="account">
+      <button class="account-btn" id="accountBtn" type="button" aria-haspopup="true" aria-expanded="false">
+        <span id="balanceDisplay">0.00 AZN</span>
+        <span class="avatar">👤</span>
+      </button>
+      <div class="account-menu" id="accountMenu">
+        <button type="button" id="openTopup">Balansı artır</button>
+        <button type="button" data-toast="Pul çıxartmaq üçün balansınızda vəsait olmalıdır">Pul çıxartmaq</button>
+        <button type="button" data-toast="Oxudulan vauçerləriniz yoxdur">Oxudulan vauçerlər</button>
+        <button type="button" data-toast="Uduşlu vauçerləriniz yoxdur">Uduşlu vauçerlər</button>
+        <button type="button" data-toast="Şifrə dəyişmə keçidi mobil nömrənizə göndəriləcək">Şifrəni dəyiş</button>
+        <hr />
+        <button type="button" class="danger" id="logoutBtn">Çıxış et</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="promo">
+      <svg class="promo-art" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <circle cx="560" cy="60" r="140" fill="rgba(227,180,88,0.10)"/>
+        <circle cx="600" cy="330" r="90" fill="rgba(227,180,88,0.08)"/>
+
+        <!-- football -->
+        <g transform="translate(470,225)" opacity="0.55">
+          <circle r="48" fill="none" stroke="#e3b458" stroke-width="2"/>
+          <polygon points="0,-18 17,-6 10,15 -10,15 -17,-6" fill="none" stroke="#e3b458" stroke-width="1.4"/>
+          <path d="M0,-48 L0,-18 M17,-6 L46,-15 M10,15 L28,44 M-10,15 L-28,44 M-17,-6 L-46,-15" stroke="#e3b458" stroke-width="1.2" opacity="0.65"/>
+        </g>
+
+        <!-- generic star-player pictogram (no real person depicted) -->
+        <g transform="translate(524,146)" opacity="0.9">
+          <circle r="34" fill="#e3b458"/>
+          <circle r="34" fill="none" stroke="#4a2a0c" stroke-width="2" opacity="0.35"/>
+          <g stroke="#4a2a0c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.75">
+            <circle cx="-6" cy="-16" r="5" fill="#4a2a0c" stroke="none"/>
+            <path d="M-6,-11 C-4,-4 -3,2 -4,6"/>
+            <path d="M-4,-8 L-16,-2"/>
+            <path d="M-5,-7 L6,-11"/>
+            <path d="M-4,6 L-9,20"/>
+            <path d="M-4,6 L14,11 L21,3"/>
+          </g>
+          <circle cx="23" cy="3" r="4" fill="#4a2a0c" opacity="0.75"/>
+        </g>
+
+        <!-- tennis ball -->
+        <g transform="translate(562,258)" opacity="0.8">
+          <circle r="20" fill="#e3b458"/>
+          <circle r="20" fill="none" stroke="#4a2a0c" stroke-width="1.4" opacity="0.3"/>
+          <path d="M-20,0 C-10,-14 10,-14 20,0 M-20,0 C-10,14 10,14 20,0" fill="none" stroke="#4a2a0c" stroke-width="1.4" opacity="0.6"/>
+        </g>
+      </svg>
+      <div class="promo-copy">
+        <span class="promo-eyebrow">Yeni bonus proqramı</span>
+        <h1>İlk mərcin <span>bizdən hədiyyə</span> qazan</h1>
+        <p>Hesab aç, ilk mərcini qoy — uduş şansını 2 dəfə artır. Yüzlərlə canlı matç, ən yüksək əmsallar bir platformada.</p>
+        <button class="promo-cta" type="button" id="promoRegisterBtn">Qeydiyyatdan keç →</button>
+      </div>
+    </div>
+
+    <div class="lookup">
+      <h3>Satış məntəqəsi axtar</h3>
+      <select class="field" id="citySelect">
+        <option value="">Şəhər seçin</option>
+        <option>Bakı</option>
+        <option>Gəncə</option>
+        <option>Sumqayıt</option>
+        <option>Mingəçevir</option>
+        <option>Şirvan</option>
+        <option>Naxçıvan</option>
+        <option>Şəki</option>
+        <option>Lənkəran</option>
+        <option>Yevlax</option>
+        <option>Quba</option>
+        <option>Qazax</option>
+        <option>Zaqatala</option>
+        <option>Göyçay</option>
+        <option>Şamaxı</option>
+        <option>İmişli</option>
+        <option>Salyan</option>
+        <option>Astara</option>
+        <option>Xaçmaz</option>
+        <option>Qəbələ</option>
+        <option>Tovuz</option>
+      </select>
+      <select class="field" id="districtSelect">
+        <option value="">Rayon seçin</option>
+        <option>Nəsimi</option>
+        <option>Yasamal</option>
+        <option>Xətai</option>
+        <option>Nərimanov</option>
+        <option>Sabunçu</option>
+        <option>Binəqədi</option>
+        <option>Suraxanı</option>
+        <option>Səbail</option>
+        <option>Xəzər</option>
+        <option>Qaradağ</option>
+        <option>Nizami</option>
+        <option>Pirallahı</option>
+      </select>
+      <div class="lookup-map"></div>
+      <button type="button" class="submit" id="lookupBtn">Nəticələrə baxın</button>
+    </div>
+  </section>
+
+  <div class="section-head">
+    <h2>Canlı oyunlar <span class="tag">Live</span></h2>
+    <button type="button" data-toast="Bütün canlı oyunlar siyahısı tezliklə">Hamısına bax →</button>
+  </div>
+  <div class="games" id="gamesSection">
+    <div class="game-card">
+      <div class="row"><span class="live-dot">CANLI</span><span>67'</span></div>
+      <div class="teams">Qarabağ — Neftçi</div>
+      <div class="odds">
+        <button type="button">1<small>2.10</small></button>
+        <button type="button">X<small>3.35</small></button>
+        <button type="button">2<small>3.60</small></button>
+      </div>
+    </div>
+    <div class="game-card">
+      <div class="row"><span class="live-dot">CANLI</span><span>Set 2</span></div>
+      <div class="teams">Əliyev A. — Petrov S.</div>
+      <div class="odds">
+        <button type="button">1<small>1.55</small></button>
+        <button type="button">2<small>2.40</small></button>
+        <button type="button">T<small>21.5</small></button>
+      </div>
+    </div>
+    <div class="game-card">
+      <div class="row"><span class="live-dot">CANLI</span><span>Q3 · 08:12</span></div>
+      <div class="teams">Sabah BK — Araz-Naxçıvan</div>
+      <div class="odds">
+        <button type="button">1<small>1.80</small></button>
+        <button type="button">2<small>1.95</small></button>
+        <button type="button">T<small>158.5</small></button>
+      </div>
+    </div>
+    <div class="game-card">
+      <div class="row"><span>Bu gün 20:00</span><span>Az. Premyer Liqası</span></div>
+      <div class="teams">Zirə — Sumqayıt</div>
+      <div class="odds">
+        <button type="button">1<small>1.90</small></button>
+        <button type="button">X<small>3.20</small></button>
+        <button type="button">2<small>4.10</small></button>
+      </div>
+    </div>
+    <div class="game-card">
+      <div class="row"><span class="live-dot">CANLI</span><span>38'</span></div>
+      <div class="teams">Real Madrid — Barselona</div>
+      <div class="odds">
+        <button type="button">1<small>2.35</small></button>
+        <button type="button">X<small>3.10</small></button>
+        <button type="button">2<small>2.90</small></button>
+      </div>
+    </div>
+    <div class="game-card">
+      <div class="row"><span class="live-dot">CANLI</span><span>Q4 · 03:47</span></div>
+      <div class="teams">Lakers — Celtics</div>
+      <div class="odds">
+        <button type="button">1<small>1.65</small></button>
+        <button type="button">2<small>2.20</small></button>
+        <button type="button">T<small>221.5</small></button>
+      </div>
+    </div>
+    <div class="game-card">
+      <div class="row"><span class="live-dot">CANLI</span><span>Set 3</span></div>
+      <div class="teams">Əliyeva N. — Novak D.</div>
+      <div class="odds">
+        <button type="button">1<small>1.42</small></button>
+        <button type="button">2<small>2.85</small></button>
+        <button type="button">T<small>22.5</small></button>
+      </div>
+    </div>
+    <div class="game-card">
+      <div class="row"><span>Bu gün 19:30</span><span>Almaniya · Bundesliqa</span></div>
+      <div class="teams">Bayern Münhen — Borussia Dortmund</div>
+      <div class="odds">
+        <button type="button">1<small>1.75</small></button>
+        <button type="button">X<small>3.90</small></button>
+        <button type="button">2<small>4.40</small></button>
+      </div>
+    </div>
+    <div class="game-card">
+      <div class="row"><span class="live-dot">CANLI</span><span>2-ci dövrə</span></div>
+      <div class="teams">Uduş Nard Turniri — Yarımfinal</div>
+      <div class="odds">
+        <button type="button">1<small>1.88</small></button>
+        <button type="button">2<small>1.92</small></button>
+        <button type="button">T<small>7.5</small></button>
+      </div>
+    </div>
+    <div class="game-card">
+      <div class="row"><span>Sabah 18:00</span><span>Voleybol · Super Liqa</span></div>
+      <div class="teams">Azərreyl — Lokomotiv Bakı</div>
+      <div class="odds">
+        <button type="button">1<small>1.55</small></button>
+        <button type="button">2<small>2.45</small></button>
+        <button type="button">T<small>3.5</small></button>
+      </div>
+    </div>
+    <div class="game-card">
+      <div class="row"><span class="live-dot">CANLI</span><span>72'</span></div>
+      <div class="teams">Manchester City — Liverpool</div>
+      <div class="odds">
+        <button type="button">1<small>2.05</small></button>
+        <button type="button">X<small>3.45</small></button>
+        <button type="button">2<small>3.20</small></button>
+      </div>
+    </div>
+  </div>
+
+  <section id="resultsSection" class="toggle-section">
+    <div class="results-card">
+      <div class="results-title"><h2>Oyun nəticələri</h2></div>
+      <div class="results-filters">
+        <select id="filterSport"></select>
+        <select id="filterCategory"></select>
+        <select id="filterLeague"></select>
+        <select id="filterDay">
+          <option value="all">Bütün tarixlər</option>
+          <option value="today" selected>Bu gün</option>
+          <option value="yesterday">Dünən</option>
+          <option value="week">Bu həftə</option>
+        </select>
+        <select id="filterSort">
+          <option value="desc">Vaxta görə: yeni</option>
+          <option value="asc">Vaxta görə: köhnə</option>
+        </select>
+      </div>
+      <div class="results-table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>Tarix</th><th>ID</th><th>Kateqoriya</th><th>Liqa</th><th>Hadisə</th>
+              <th>1-ci hissə</th><th>2-ci hissə</th><th>Tam vaxt</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="campaignsSection" class="toggle-section">
+    <div class="section-head">
+      <h2>Kampaniyalar</h2>
+    </div>
+    <div class="campaign-tabs">
+      <button type="button" class="campaign-tab active" id="tabCurrent">Cari kampaniyalar</button>
+      <button type="button" class="campaign-tab" id="tabOld">Köhnə kampaniyalar</button>
+    </div>
+    <div class="campaign-list" id="campaignListCurrent">
+      <div class="campaign-card">
+        <div class="campaign-banner banner-deposit">
+          <div class="banner-medal">U</div>
+          <div class="banner-copy">
+            <span class="banner-amount">1500<small>-DƏK</small></span>
+            <span class="banner-bonus">BONUS!</span>
+            <span class="banner-cta-line">İLK DEPOZİTİ ET</span>
+          </div>
+        </div>
+        <div class="campaign-body">
+          <h3>İLK DEPOZİT BONUSU</h3>
+          <button type="button" class="campaign-btn" data-legal="deposit">Ətraflı məlumat</button>
+        </div>
+      </div>
+      <div class="campaign-card">
+        <div class="campaign-banner banner-vip">
+          <div class="banner-copy">
+            <span class="banner-vip-title">VIP<br/>BONUS</span>
+            <span class="banner-percent">15<small>%</small></span>
+          </div>
+        </div>
+        <div class="campaign-body">
+          <h3>VIP bonus</h3>
+          <button type="button" class="campaign-btn" data-legal="vip">Ətraflı məlumat</button>
+        </div>
+      </div>
+    </div>
+    <div class="campaign-list" id="campaignListOld" style="display:none">
+      <p class="campaign-empty">Köhnə kampaniyalar arxivi boşdur.</p>
+    </div>
+  </section>
+
+  <section id="ticketSection" class="toggle-section">
+    <div class="ticket-card">
+      <h2>Biletin nəticəsini öyrənin</h2>
+      <p>Zəhmət olmasa, kuponda yerləşən barkod şifrəsinin (biletinizin ən alt hissəsində yerləşən nömrə) ilk 13 rəqəmini aşağıdakı boş xanaya daxil edin.</p>
+      <input type="text" id="ticketCode" inputmode="numeric" placeholder="0000000000000" maxlength="13" />
+      <p class="ticket-security-label">Robot olmadığınızı təsdiqləyin</p>
+      <label class="captcha-box">
+        <input type="checkbox" id="captchaCheck" />
+        <span class="captcha-check"></span>
+        <span class="captcha-text">Mən robot deyiləm</span>
+        <span class="captcha-badge">Təhlükəsizlik yoxlaması</span>
+      </label>
+      <button type="button" class="ticket-submit" id="ticketSubmit">Nəticəni göstər</button>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Uduş.az — bu, təhsil məqsədli dizayn maketidir.</footer>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Bağla">✕</button>
+
+    <div class="modal-art">
+      <span class="prize-badge">Qeydiyyat yarışması</span>
+
+      <div class="car-stage">
+        <svg viewBox="0 0 400 240" aria-hidden="true">
+          <defs>
+            <linearGradient id="trophyGold" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f9e6b8"/>
+              <stop offset="45%" stop-color="#e3b458"/>
+              <stop offset="100%" stop-color="#a9762c"/>
+            </linearGradient>
+            <linearGradient id="plinthGold" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#eec988"/>
+              <stop offset="100%" stop-color="#9c6c28"/>
+            </linearGradient>
+            <radialGradient id="trophyGlow" cx="50%" cy="35%" r="60%">
+              <stop offset="0%" stop-color="rgba(238,201,136,0.35)"/>
+              <stop offset="100%" stop-color="rgba(238,201,136,0)"/>
+            </radialGradient>
+            <radialGradient id="groundGlow2" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="rgba(0,0,0,0.45)"/>
+              <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+            </radialGradient>
+          </defs>
+
+          <ellipse cx="200" cy="212" rx="130" ry="14" fill="url(#groundGlow2)"/>
+          <circle cx="200" cy="120" r="120" fill="url(#trophyGlow)"/>
+
+          <!-- confetti -->
+          <g opacity="0.9">
+            <rect x="58" y="52" width="8" height="8" rx="2" fill="#eec988" transform="rotate(24 62 56)"/>
+            <rect x="330" y="70" width="7" height="7" rx="2" fill="#ffffff" opacity="0.85" transform="rotate(-18 333 73)"/>
+            <circle cx="90" cy="100" r="4" fill="#ffffff" opacity="0.8"/>
+            <rect x="310" y="130" width="6" height="6" rx="1.5" fill="#c81e2c" transform="rotate(12 313 133)"/>
+            <circle cx="322" cy="46" r="3.5" fill="#eec988"/>
+            <rect x="66" y="150" width="6" height="6" rx="1.5" fill="#eec988" transform="rotate(-30 69 153)"/>
+            <circle cx="46" cy="120" r="3" fill="#c81e2c" opacity="0.85"/>
+          </g>
+
+          <!-- base plinth -->
+          <rect x="150" y="196" width="100" height="16" rx="4" fill="url(#plinthGold)" stroke="#6e4a1c" stroke-width="1.5"/>
+          <rect x="168" y="182" width="64" height="16" rx="3" fill="url(#trophyGold)" stroke="#6e4a1c" stroke-width="1.5"/>
+
+          <!-- stem -->
+          <path d="M188,150 L212,150 L206,182 L194,182 Z" fill="url(#trophyGold)" stroke="#6e4a1c" stroke-width="1.5"/>
+
+          <!-- handles -->
+          <path d="M138,84 C110,90 108,124 140,132" fill="none" stroke="url(#trophyGold)" stroke-width="9" stroke-linecap="round"/>
+          <path d="M262,84 C290,90 292,124 260,132" fill="none" stroke="url(#trophyGold)" stroke-width="9" stroke-linecap="round"/>
+
+          <!-- cup bowl -->
+          <path d="M136,62
+                   C136,62 146,128 172,146
+                   C182,153 218,153 228,146
+                   C254,128 264,62 264,62
+                   C264,62 234,76 200,76
+                   C166,76 136,62 136,62 Z"
+                fill="url(#trophyGold)" stroke="#6e4a1c" stroke-width="2"/>
+          <path d="M150,70 C168,78 232,78 250,70" stroke="#fff6d8" stroke-width="2.5" fill="none" opacity="0.55" stroke-linecap="round"/>
+
+          <!-- ribbon banner -->
+          <path d="M160,178 L240,178 L228,192 L172,192 Z" fill="#93151f" stroke="#5c0f19" stroke-width="1"/>
+          <text x="200" y="188" text-anchor="middle" font-family="Oswald, sans-serif" font-size="10" font-weight="700" fill="#f3d9a8" letter-spacing="1">1-Cİ YER</text>
+
+          <!-- football resting on the cup -->
+          <g transform="translate(200,46)">
+            <circle r="24" fill="#fdf8ec" stroke="#6e4a1c" stroke-width="2"/>
+            <polygon points="0,-10 9,-3 6,8 -6,8 -9,-3" fill="none" stroke="#221214" stroke-width="1.6"/>
+            <path d="M0,-24 L0,-10 M9,-3 L23,-8 M6,8 L14,22 M-6,8 L-14,22 M-9,-3 L-23,-8"
+                  stroke="#221214" stroke-width="1.4" opacity="0.75"/>
+          </g>
+
+          <!-- sparkles -->
+          <g class="sparkle s1" fill="#eec988">
+            <path d="M70,40 l3,9 9,3 -9,3 -3,9 -3,-9 -9,-3 9,-3 Z"/>
+          </g>
+          <g class="sparkle s2" fill="#eec988">
+            <path d="M330,110 l2.5,7 7,2.5 -7,2.5 -2.5,7 -2.5,-7 -7,-2.5 7,-2.5 Z"/>
+          </g>
+          <g class="sparkle s3" fill="#eec988">
+            <path d="M310,180 l2,6 6,2 -6,2 -2,6 -2,-6 -6,-2 6,-2 Z"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="prize-copy">
+        <h3>Qeydiyyatdan keç, <span>udma şansı qazan</span></h3>
+        <p>Hər tam qeydiyyat bir bilet deməkdir. Həftəlik püşkatmada pul mükafatları, pulsuz mərc kuponları və VIP bonuslar qazana bilərsən.</p>
+        <div class="wordmark">UDUŞ<span class="az">.AZ</span></div>
+      </div>
+    </div>
+
+    <div class="modal-form">
+      <h2 id="modalTitle">Uduş.az-a xoş gəldiniz!</h2>
+      <p class="modal-sub" id="modalSwitchWrap">Artıq hesabınız var? <button class="link" type="button" id="toLogin">Daxil olun</button></p>
+
+      <form id="registerForm">
+        <div class="field-2col">
+          <div class="field-group">
+            <label class="label-row" for="fname">Ad</label>
+            <input id="fname" type="text" placeholder="Adınız" required />
+          </div>
+          <div class="field-group">
+            <label class="label-row" for="lname">Soyad</label>
+            <input id="lname" type="text" placeholder="Soyadınız" required />
+          </div>
+        </div>
+
+        <div class="method-tabs" style="margin-top:16px">
+          <button type="button" class="method-tab active" data-form="register" data-method="phone">📱 Telefon ilə</button>
+          <button type="button" class="method-tab" data-form="register" data-method="email">✉️ E-poçt ilə</button>
+        </div>
+
+        <div class="field-group" id="registerPhoneGroup">
+          <label class="label-row" for="phone">Telefon nömrəsi</label>
+          <input id="phone" type="tel" placeholder="(+994)__-___-__-__" required />
+        </div>
+        <div class="field-group" id="registerEmailGroup" style="display:none">
+          <label class="label-row" for="email">E-poçt ünvanı</label>
+          <input id="email" type="email" placeholder="ad@numune.az" />
+        </div>
+
+        <div class="field-group" style="margin-top:16px">
+          <div class="label-row"><label for="pass">Şifrə</label></div>
+          <div class="input-wrap">
+            <input id="pass" type="password" placeholder="Şifrə yaradın" required />
+            <button class="eye-toggle" type="button" data-target="pass" aria-label="Şifrəni göstər">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="field-group" id="pass2Group" style="margin-top:16px">
+          <div class="label-row"><label for="pass2">Şifrəni təsdiqlə</label></div>
+          <div class="input-wrap">
+            <input id="pass2" type="password" placeholder="Şifrəni təkrar daxil edin" required />
+            <button class="eye-toggle" type="button" data-target="pass2" aria-label="Şifrəni göstər">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <label class="terms" style="margin-top:18px">
+          <input type="checkbox" required />
+          <span>18 yaşımı tamamlamışam və <button type="button" class="inline-link" data-legal="terms">İstifadə şərtləri</button> ilə <button type="button" class="inline-link" data-legal="privacy">Məxfilik siyasəti</button>ni qəbul edirəm.</span>
+        </label>
+
+        <button class="submit-btn" type="submit">Qeydiyyatdan keç</button>
+      </form>
+
+      <form id="loginForm">
+        <div class="method-tabs">
+          <button type="button" class="method-tab active" data-form="login" data-method="phone">📱 Telefon ilə</button>
+          <button type="button" class="method-tab" data-form="login" data-method="email">✉️ E-poçt ilə</button>
+        </div>
+
+        <div class="field-group" id="loginPhoneGroup">
+          <label class="label-row" for="loginPhone">Telefon nömrəsi</label>
+          <input id="loginPhone" type="tel" placeholder="(+994)__-___-__-__" required />
+        </div>
+        <div class="field-group" id="loginEmailGroup" style="display:none">
+          <label class="label-row" for="loginEmail">E-poçt ünvanı</label>
+          <input id="loginEmail" type="email" placeholder="ad@numune.az" />
+        </div>
+        <div class="field-group" style="margin-top:16px">
+          <div class="label-row">
+            <label for="loginPass">Şifrə</label>
+            <button type="button" class="link-sm" data-toast="Şifrə bərpa keçidi mobil nömrənizə göndəriləcək">Şifrəni unutmusunuz?</button>
+          </div>
+          <div class="input-wrap">
+            <input id="loginPass" type="password" placeholder="Şifrə" required />
+            <button class="eye-toggle" type="button" data-target="loginPass" aria-label="Şifrəni göstər">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/></svg>
+            </button>
+          </div>
+        </div>
+        <button class="submit-btn" type="submit" style="margin-top:18px">Daxil ol</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="info-overlay" id="infoOverlay">
+  <div class="info-box">
+    <h3 id="infoTitle">İstifadə şərtləri</h3>
+    <p id="infoText"></p>
+    <button type="button" id="infoClose">Bağla</button>
+  </div>
+</div>
+
+<div class="info-overlay" id="topupOverlay">
+  <div class="topup-modal">
+    <button class="modal-close" id="topupClose" type="button" aria-label="Bağla">✕</button>
+    <h2>Balans artır</h2>
+    <div class="topup-tabs">
+      <button type="button" class="topup-tab active" id="tabCard">
+        <span class="ic">💳</span> Bank kartı ilə
+      </button>
+      <button type="button" class="topup-tab" id="tabVoucher">
+        <span class="ic">🎫</span> Vauçer kod ilə
+      </button>
+    </div>
+    <p class="topup-warning">*Balans artırarkən problem yaşanarsa, 926 nömrəsi ilə əlaqə saxlayın.</p>
+    <div class="field-group">
+      <input id="topupAmount" type="text" inputmode="numeric" placeholder="Məbləğ*" />
+    </div>
+    <p class="topup-note">Minimum 3 AZN köçürə bilərsiniz. Uduş.az tərəfindən komissiya tətbiq olunmur. Bankınız tərəfindən komissiya tutula bilər. Ətraflı məlumat üçün bankınızla əlaqə saxlamağınızı xahiş edirik. Xarici bank kartları istifadə oluna bilməz.</p>
+    <button type="button" class="topup-submit" id="topupSubmit">Balansı artır</button>
+  </div>
+</div>
+
+<div class="info-overlay" id="redirectOverlay">
+  <div class="redirect-modal">
+    <button class="modal-close" id="redirectClose" type="button" aria-label="Bağla">✕</button>
+    <div id="redirectPending">
+      <div class="redirect-amount" id="redirectAmount">AZN 0.00</div>
+      <div class="redirect-spinner"></div>
+      <p class="redirect-status">Ödəniş provayderinə yönləndirilir…</p>
+    </div>
+    <div class="redirect-result" id="redirectResult">
+      <div class="icon">⚠️</div>
+      <h3>Balans yenilənmədi</h3>
+      <p>Ödəniş provayderi ilə əlaqə qurula bilmədi. Zəhmət olmasa bir az sonra yenidən cəhd edin.</p>
+      <button type="button" id="redirectOk">Bağla</button>
+    </div>
+  </div>
+</div>
+
+<div class="info-overlay" id="streamOverlay">
+  <div class="stream-modal">
+    <button class="modal-close" id="streamClose" type="button" aria-label="Bağla">✕</button>
+    <div class="stream-header">
+      <span class="live-pill">● CANLI</span>
+      <span class="stream-league">Nümayiş matçı simulyasiyası</span>
+    </div>
+    <div class="stream-pitch">
+      <div class="pitch-lines"></div>
+      <div class="team-badge home">S</div>
+      <div class="team-badge away">B</div>
+      <div class="stream-ball"></div>
+    </div>
+    <div class="stream-scoreboard">
+      <div class="team"><span class="badge">S</span>Sabah</div>
+      <div class="score" id="streamScore">0 : 0</div>
+      <div class="team">Barselona<span class="badge">B</span></div>
+      <div class="minute" id="streamMinute">1'</div>
+    </div>
+    <div class="stream-feed" id="streamFeed"></div>
+    <p class="stream-disclaimer">Bu, nümayiş məqsədli canlı matç izləyicisidir (animasiya) — real video yayımı deyil.</p>
+  </div>
+</div>
+
+<div class="splash-overlay" id="splashOverlay">
+  <div class="splash-modal">
+    <button class="modal-close" id="splashClose" type="button" aria-label="Bağla">✕</button>
+    <div class="splash-stage">
+      <span class="decor d1">⚽</span>
+      <span class="decor d2">🏀</span>
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="phone-status"><span>15:10</span><span>📶 🔋94%</span></div>
+          <div class="phone-balance">👤 25.7 AZN</div>
+          <div class="phone-banner">
+            <strong>ALTINI VUR!</strong>
+            <span>250.000 AZN QAZAN</span>
+          </div>
+          <div class="phone-tiles">
+            <div class="phone-tile">1x2<em>150.000</em></div>
+            <div class="phone-tile">Altını Vur<em>250.000</em></div>
+          </div>
+          <div class="phone-footer"><span>🔥 SUPER TOP 10</span><span>→</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="splash-copy">
+      <h2>Uduş tətbiqini yüklə və əylənərək qazanmağa başla!</h2>
+      <p>150.000 AZN qazandıran 1x2 oyunu, 250.000 AZN qazandıran Altını vur oyunu, minlərlə bonus və uduşlar səni gözləyir.</p>
+      <button type="button" class="splash-cta" id="splashInstallBtn">Tətbiqi yüklə <span class="arrow">↓</span></button>
+    </div>
+  </div>
+</div>
+
+<div class="info-overlay" id="appOverlay">
+  <div class="app-modal">
+    <button class="modal-close" id="appClose" type="button" aria-label="Bağla">✕</button>
+    <div class="app-head">
+      <div class="app-icon">
+        <svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true">
+          <circle cx="24" cy="24" r="20" fill="#eec988"/>
+          <circle cx="24" cy="24" r="20" fill="none" stroke="#4a2a0c" stroke-width="1.5" opacity="0.3"/>
+          <circle cx="16" cy="17" r="2.4" fill="#4a2a0c"/>
+          <circle cx="32" cy="17" r="2.4" fill="#4a2a0c"/>
+          <circle cx="24" cy="24" r="2.4" fill="#4a2a0c"/>
+          <circle cx="16" cy="31" r="2.4" fill="#4a2a0c"/>
+          <circle cx="32" cy="31" r="2.4" fill="#4a2a0c"/>
+        </svg>
+      </div>
+      <div class="app-meta">
+        <h3>Uduş Fan Club</h3>
+        <span>UDUŞ Inc.</span>
+      </div>
+    </div>
+    <div class="app-stats">
+      <div><strong>4.9 ★</strong><span>1K Reviews</span></div>
+      <div><strong>100K+</strong><span>Yükləmə</span></div>
+      <div><strong>18+</strong><span>Yaş həddi</span></div>
+    </div>
+    <button type="button" class="app-install" id="appInstallBtn">Yüklə ↓</button>
+    <div class="app-screens">
+      <div class="app-screen screen-a">
+        <div class="scr-status"><span>15:10</span><span>🔋94%</span></div>
+        <div class="scr-card">👤 Qonaq · 0.00 AZN</div>
+        <div class="scr-icons"><span>🏆</span><span>⚽</span><span>🎯</span></div>
+        <span class="screen-tag">UDUŞ<br/>FAN CLUB</span>
+      </div>
+      <div class="app-screen screen-b">
+        <div class="scr-status"><span>15:10</span><span>🔋94%</span></div>
+        <div class="scr-card">🤖 Adam kimi çatbot</div>
+        <div class="scr-icons"><span>🏀</span><span>🎾</span><span>🏐</span></div>
+        <span class="screen-tag">Yeni tətbiqdə<br/>əylənərək qazan!</span>
+      </div>
+      <div class="app-screen screen-c">
+        <div class="scr-status"><span>15:10</span><span>🔋94%</span></div>
+        <div class="scr-card">🔥 Altını vur oyunu</div>
+        <div class="scr-icons"><span>💰</span><span>🎰</span><span>⭐</span></div>
+        <span class="screen-tag">0 manatla<br/>250.000 AZN</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="info-overlay" id="contentOverlay">
+  <div class="content-modal">
+    <button class="modal-close" id="contentClose" type="button" aria-label="Bağla">✕</button>
+    <div class="content-hero">
+      <span class="ic" id="contentIcon">⚽</span>
+      <div>
+        <h2 id="contentTitle">Başlıq</h2>
+        <p id="contentSubtitle">Alt başlıq</p>
+      </div>
+    </div>
+    <div class="content-body" id="contentBody"></div>
+  </div>
+</div>
+
+<div class="download-indicator" id="downloadIndicator">
+  <div class="dl-row">
+    <div class="dl-file-icon" id="dlFileIcon">⬇️</div>
+    <div class="dl-info">
+      <div class="dl-name">Uduş.az.apk</div>
+      <div class="dl-status" id="dlStatus">Yükləməyə hazırlaşır…</div>
+    </div>
+  </div>
+  <div class="dl-progress-track"><div class="dl-progress-bar" id="dlProgressBar"></div></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const overlay = document.getElementById('modalOverlay');
+  const registerForm = document.getElementById('registerForm');
+  const loginForm = document.getElementById('loginForm');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalSwitchWrap = document.getElementById('modalSwitchWrap');
+  const closeBtn = document.getElementById('modalClose');
+  const toast = document.getElementById('toast');
+
+  let toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+  }
+  document.querySelectorAll('[data-toast]').forEach(el => {
+    el.addEventListener('click', () => showToast(el.dataset.toast));
+  });
+
+  function showRegister(){
+    registerForm.style.display = 'flex';
+    registerForm.style.flexDirection = 'column';
+    loginForm.style.display = 'none';
+    modalTitle.textContent = 'Uduş.az-a xoş gəldiniz!';
+    modalSwitchWrap.innerHTML = 'Artıq hesabınız var? <button class="link" type="button" id="toLogin">Daxil olun</button>';
+    document.getElementById('toLogin').addEventListener('click', showLogin);
+  }
+  function showLogin(){
+    registerForm.style.display = 'none';
+    loginForm.style.display = 'flex';
+    loginForm.style.flexDirection = 'column';
+    modalTitle.textContent = 'Yenidən xoş gəldiniz!';
+    modalSwitchWrap.innerHTML = 'Hesabınız yoxdur? <button class="link" type="button" id="toRegister">Qeydiyyatdan keçin</button>';
+    document.getElementById('toRegister').addEventListener('click', showRegister);
+  }
+  document.getElementById('toLogin').addEventListener('click', showLogin);
+
+  function openModal(startLogin){
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    if(startLogin) showLogin(); else showRegister();
+  }
+  function closeModal(){
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('registerBtn').addEventListener('click', () => openModal(false));
+  document.getElementById('promoRegisterBtn').addEventListener('click', () => openModal(false));
+  document.getElementById('loginBtn').addEventListener('click', () => openModal(true));
+  closeBtn.addEventListener('click', closeModal);
+  overlay.addEventListener('click', (e) => { if(e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape'){ closeModal(); closeInfo(); } });
+
+  /* phone / e-poçt toggle for register + login forms */
+  const pass2Group = document.getElementById('pass2Group');
+  const passInput = document.getElementById('pass');
+  const pass2Input = document.getElementById('pass2');
+
+  function setupAuthMethodTabs(formKey, phoneInputId, emailInputId){
+    const phoneGroup = document.getElementById(formKey + 'PhoneGroup') || document.getElementById(phoneInputId + 'Group');
+    const emailGroup = document.getElementById(formKey + 'EmailGroup') || document.getElementById(emailInputId + 'Group');
+    const phoneInput = document.getElementById(phoneInputId);
+    const emailInput = document.getElementById(emailInputId);
+    document.querySelectorAll('.method-tab[data-form="' + formKey + '"]').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.method-tab[data-form="' + formKey + '"]').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const useEmail = tab.dataset.method === 'email';
+        phoneGroup.style.display = useEmail ? 'none' : 'flex';
+        emailGroup.style.display = useEmail ? 'flex' : 'none';
+        phoneInput.required = !useEmail;
+        emailInput.required = useEmail;
+
+        if(formKey === 'register' && pass2Group){
+          pass2Group.style.display = useEmail ? 'none' : 'flex';
+          pass2Input.required = !useEmail;
+          passInput.placeholder = useEmail ? 'Şifrə' : 'Şifrə yaradın';
+        }
+      });
+    });
+  }
+  setupAuthMethodTabs('register', 'phone', 'email');
+  setupAuthMethodTabs('login', 'loginPhone', 'loginEmail');
+
+  document.querySelectorAll('.eye-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const input = document.getElementById(btn.dataset.target);
+      input.type = input.type === 'password' ? 'text' : 'password';
+    });
+  });
+
+  const authActions = document.getElementById('authActions');
+  const account = document.getElementById('account');
+  const accountBtn = document.getElementById('accountBtn');
+  const accountMenu = document.getElementById('accountMenu');
+  const balanceDisplay = document.getElementById('balanceDisplay');
+  let balance = 0;
+
+  function setLoggedIn(){
+    authActions.style.display = 'none';
+    account.classList.add('show');
+  }
+  function setLoggedOut(){
+    authActions.style.display = 'flex';
+    account.classList.remove('show');
+    accountMenu.classList.remove('open');
+    balance = 0;
+    balanceDisplay.textContent = '0.00 AZN';
+  }
+
+  registerForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const usingEmail = document.getElementById('registerEmailGroup').style.display !== 'none';
+    const record = {
+      full_name: (document.getElementById('fname').value + ' ' + document.getElementById('lname').value).trim(),
+      contact_method: usingEmail ? 'email' : 'phone',
+      phone: usingEmail ? null : document.getElementById('phone').value,
+      email: usingEmail ? document.getElementById('email').value : null
+      // Şifrə qəsdən buraya daxil edilmir — bax README.md, "Şifrə haqqında" bölməsi.
+    };
+
+    saveRegistration(record); // arxa fonda Supabase-ə yazır, formu bloklamır
+
+    closeModal();
+    setLoggedIn();
+    showToast('Qeydiyyat tamamlandı — çəkiliş biletiniz aktivləşdi! 🎉');
+  });
+  loginForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    closeModal();
+    setLoggedIn();
+    showToast('Statik maket — giriş funksiyası aktiv deyil');
+  });
+
+  accountBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = accountMenu.classList.toggle('open');
+    accountBtn.setAttribute('aria-expanded', open);
+  });
+  document.addEventListener('click', (e) => {
+    if(!account.contains(e.target)) accountMenu.classList.remove('open');
+  });
+  document.getElementById('logoutBtn').addEventListener('click', () => {
+    accountMenu.classList.remove('open');
+    setLoggedOut();
+    showToast('Hesabdan çıxış edildi');
+  });
+
+  /* ---- top-up flow (no card details are collected) ---- */
+  const topupOverlay = document.getElementById('topupOverlay');
+  const topupAmount = document.getElementById('topupAmount');
+  const tabCard = document.getElementById('tabCard');
+  const tabVoucher = document.getElementById('tabVoucher');
+  const redirectOverlay = document.getElementById('redirectOverlay');
+  const redirectPending = document.getElementById('redirectPending');
+  const redirectResult = document.getElementById('redirectResult');
+  const redirectAmount = document.getElementById('redirectAmount');
+
+  document.getElementById('openTopup').addEventListener('click', () => {
+    accountMenu.classList.remove('open');
+    topupAmount.value = '';
+    topupOverlay.classList.add('open');
+  });
+  document.getElementById('topupClose').addEventListener('click', () => topupOverlay.classList.remove('open'));
+  topupOverlay.addEventListener('click', (e) => { if(e.target === topupOverlay) topupOverlay.classList.remove('open'); });
+
+  tabCard.addEventListener('click', () => { tabCard.classList.add('active'); tabVoucher.classList.remove('active'); });
+  tabVoucher.addEventListener('click', () => { tabVoucher.classList.add('active'); tabCard.classList.remove('active'); });
+
+  document.getElementById('topupSubmit').addEventListener('click', () => {
+    const val = parseFloat((topupAmount.value || '').replace(',', '.'));
+    if(!val || val < 3){ showToast('Minimum 3 AZN məbləğ daxil edin'); return; }
+    topupOverlay.classList.remove('open');
+    redirectAmount.textContent = 'AZN ' + val.toFixed(2);
+    redirectPending.style.display = 'block';
+    redirectResult.classList.remove('show');
+    redirectOverlay.classList.add('open');
+    setTimeout(() => {
+      redirectPending.style.display = 'none';
+      redirectResult.classList.add('show');
+    }, 1400);
+  });
+
+  function closeRedirect(){ redirectOverlay.classList.remove('open'); }
+  document.getElementById('redirectClose').addEventListener('click', closeRedirect);
+  document.getElementById('redirectOk').addEventListener('click', closeRedirect);
+  redirectOverlay.addEventListener('click', (e) => { if(e.target === redirectOverlay) closeRedirect(); });
+
+  /* legal info modal */
+  const infoOverlay = document.getElementById('infoOverlay');
+  const infoTitle = document.getElementById('infoTitle');
+  const infoText = document.getElementById('infoText');
+  const legalCopy = {
+    terms: {
+      title: 'İstifadə şərtləri',
+      text: 'Bu, nümayiş məqsədli maketdir. Real platformada bu bölmədə qeydiyyat, mərc qaydaları, yaş həddi (18+) və hesab təhlükəsizliyi ilə bağlı tam şərtlər yerləşəcək.'
+    },
+    privacy: {
+      title: 'Məxfilik siyasəti',
+      text: 'Bu, nümayiş məqsədli maketdir. Real platformada bu bölmədə şəxsi məlumatların toplanması, saxlanması və istifadəsi qaydaları izah olunacaq.'
+    },
+    deposit: {
+      title: 'İlk depozit bonusu',
+      text: 'Bu, nümayiş məqsədli maketdir. Real platformada bu bölmədə ilk depozit bonusunun şərtləri, məbləğ aralığı və mərc tələbləri izah olunacaq.'
+    },
+    vip: {
+      title: 'VIP bonus',
+      text: 'Bu, nümayiş məqsədli maketdir. Real platformada bu bölmədə VIP statusunun necə qazanılacağı və həftəlik bonus qaydaları izah olunacaq.'
+    }
+  };
+  document.querySelectorAll('[data-legal]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const item = legalCopy[btn.dataset.legal];
+      infoTitle.textContent = item.title;
+      infoText.textContent = item.text;
+      infoOverlay.classList.add('open');
+    });
+  });
+  function closeInfo(){ infoOverlay.classList.remove('open'); }
+  document.getElementById('infoClose').addEventListener('click', closeInfo);
+  infoOverlay.addEventListener('click', (e) => { if(e.target === infoOverlay) closeInfo(); });
+
+  /* odds picker */
+  document.querySelectorAll('.odds button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      showToast('Kupona əlavə edildi: ' + btn.textContent.trim());
+    });
+  });
+
+  /* lookup */
+  document.getElementById('lookupBtn').addEventListener('click', () => {
+    const city = document.getElementById('citySelect').value;
+    const district = document.getElementById('districtSelect').value;
+    if(!city){ showToast('Zəhmət olmasa şəhər seçin'); return; }
+    showToast('Axtarılır: ' + city + (district ? ', ' + district : ''));
+  });
+
+  /* nav helpers */
+  document.getElementById('homeBtn').addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+  /* campaigns / results / ticket sections stay hidden until their nav item is clicked */
+  const toggleSections = document.querySelectorAll('.toggle-section');
+  function showSection(id){
+    toggleSections.forEach(sec => sec.classList.toggle('shown', sec.id === id));
+    document.getElementById(id).scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  document.getElementById('navResults').addEventListener('click', () => showSection('resultsSection'));
+  document.getElementById('navCampaigns').addEventListener('click', () => showSection('campaignsSection'));
+  document.getElementById('navTicket').addEventListener('click', () => showSection('ticketSection'));
+
+  /* ---- canlı yayım: animated match tracker (not real video) ---- */
+  const streamOverlay = document.getElementById('streamOverlay');
+  const streamScore = document.getElementById('streamScore');
+  const streamMinute = document.getElementById('streamMinute');
+  const streamFeed = document.getElementById('streamFeed');
+  let streamTimer = null;
+  let streamMin = 1, homeScore = 0, awayScore = 0;
+  const streamEvents = [
+    "Sabah topu uzun müddət saxlayır.",
+    "Barselona sağ qanadda təhlükəli hücum qurur.",
+    "Sabah sürətli əks-hücumla cavab verir.",
+    "Barselona orta sahədə pressinq tətbiq edir.",
+    "Sabah sərbəst zərbədən təhlükə yaradır.",
+    "Barselona kənar oyunçusu ilə dərinliyə çıxır.",
+    "Sabah qapı önündə mərkəzi müdafiə ilə çətinlik yaşayır.",
+    "Barselona pas kombinasiyası ilə boşluq axtarır."
+  ];
+
+  function addFeedLine(text){
+    const line = document.createElement('div');
+    line.textContent = streamMin + "' — " + text;
+    streamFeed.prepend(line);
+    while(streamFeed.children.length > 8) streamFeed.removeChild(streamFeed.lastChild);
+  }
+
+  function startStream(){
+    streamMin = 1; homeScore = 0; awayScore = 0;
+    streamScore.textContent = '0 : 0';
+    streamMinute.textContent = "1'";
+    streamFeed.innerHTML = '';
+    addFeedLine('Matç başladı.');
+    clearInterval(streamTimer);
+    streamTimer = setInterval(() => {
+      streamMin++;
+      if(streamMin > 90){ streamMin = 90; clearInterval(streamTimer); addFeedLine('Matç sona çatdı.'); }
+      streamMinute.textContent = streamMin + "'";
+      const roll = Math.random();
+      if(roll < 0.10){
+        if(Math.random() < 0.5){ homeScore++; addFeedLine('QOL! Sabah hesabı açır: ' + homeScore + ' : ' + awayScore); }
+        else { awayScore++; addFeedLine('QOL! Barselona fərqi artırır: ' + homeScore + ' : ' + awayScore); }
+        streamScore.textContent = homeScore + ' : ' + awayScore;
+      } else if(roll < 0.55){
+        addFeedLine(streamEvents[Math.floor(Math.random() * streamEvents.length)]);
+      }
+    }, 1500);
+  }
+  function stopStream(){ clearInterval(streamTimer); }
+
+  document.getElementById('navStream').addEventListener('click', () => {
+    streamOverlay.classList.add('open');
+    startStream();
+  });
+  document.getElementById('streamClose').addEventListener('click', () => { streamOverlay.classList.remove('open'); stopStream(); });
+  streamOverlay.addEventListener('click', (e) => { if(e.target === streamOverlay){ streamOverlay.classList.remove('open'); stopStream(); } });
+
+  /* campaign tabs */
+  const tabCurrent = document.getElementById('tabCurrent');
+  const tabOld = document.getElementById('tabOld');
+  const listCurrent = document.getElementById('campaignListCurrent');
+  const listOld = document.getElementById('campaignListOld');
+  tabCurrent.addEventListener('click', () => {
+    tabCurrent.classList.add('active'); tabOld.classList.remove('active');
+    listCurrent.style.display = 'flex'; listOld.style.display = 'none';
+  });
+  tabOld.addEventListener('click', () => {
+    tabOld.classList.add('active'); tabCurrent.classList.remove('active');
+    listOld.style.display = 'block'; listCurrent.style.display = 'none';
+  });
+
+  /* ticket check (decorative, non-functional captcha — no verification is performed) */
+  document.getElementById('ticketSubmit').addEventListener('click', () => {
+    const code = document.getElementById('ticketCode').value.trim();
+    const checked = document.getElementById('captchaCheck').checked;
+    if(!code){ showToast('Zəhmət olmasa bilet kodunu daxil edin'); return; }
+    if(!checked){ showToast('Zəhmət olmasa "Mən robot deyiləm" qutusunu işarələyin'); return; }
+    showToast('Bu kod üzrə nəticə tapılmadı — statik maketdir');
+  });
+
+  /* app download modal */
+  const appOverlay = document.getElementById('appOverlay');
+  document.getElementById('navApp').addEventListener('click', () => appOverlay.classList.add('open'));
+  document.getElementById('appClose').addEventListener('click', () => appOverlay.classList.remove('open'));
+  appOverlay.addEventListener('click', (e) => { if(e.target === appOverlay) appOverlay.classList.remove('open'); });
+
+  /* ---- realistic download progress (browser-style shelf item) ---- */
+  const downloadIndicator = document.getElementById('downloadIndicator');
+  const dlFileIcon = document.getElementById('dlFileIcon');
+  const dlStatus = document.getElementById('dlStatus');
+  const dlProgressBar = document.getElementById('dlProgressBar');
+  const appInstallBtn = document.getElementById('appInstallBtn');
+  const splashInstallBtn = document.getElementById('splashInstallBtn');
+  const TOTAL_MB = 14.8;
+  let dlTimer = null;
+
+  function runDownload(onDone){
+    clearInterval(dlTimer);
+    dlProgressBar.classList.remove('done');
+    dlProgressBar.style.width = '0%';
+    dlFileIcon.textContent = '⬇️';
+    dlStatus.textContent = 'Yükləməyə hazırlaşır…';
+    downloadIndicator.classList.add('show');
+
+    let pct = 0;
+    setTimeout(() => {
+      dlTimer = setInterval(() => {
+        pct = Math.min(100, pct + (6 + Math.random() * 12));
+        dlProgressBar.style.width = pct.toFixed(0) + '%';
+        dlStatus.textContent = (TOTAL_MB * pct / 100).toFixed(1) + ' MB / ' + TOTAL_MB + ' MB — ' + pct.toFixed(0) + '%';
+        if(pct >= 100){
+          clearInterval(dlTimer);
+          dlFileIcon.textContent = '✓';
+          dlProgressBar.classList.add('done');
+          dlStatus.textContent = 'Yükləndi — ' + TOTAL_MB + ' MB';
+          if(onDone) onDone();
+          setTimeout(() => downloadIndicator.classList.remove('show'), 2600);
+        }
+      }, 220);
+    }, 250);
+  }
+
+  appInstallBtn.addEventListener('click', () => {
+    appInstallBtn.disabled = true;
+    appInstallBtn.textContent = 'Yüklənir…';
+    runDownload(() => { appInstallBtn.textContent = 'Açıq'; });
+  });
+
+  if(splashInstallBtn){
+    splashInstallBtn.addEventListener('click', () => {
+      document.getElementById('splashOverlay').classList.remove('open');
+      runDownload();
+    });
+  }
+
+  /* ---- app-install splash: shown automatically once per visit ---- */
+  const splashOverlay = document.getElementById('splashOverlay');
+  function closeSplash(){ splashOverlay.classList.remove('open'); }
+  document.getElementById('splashClose').addEventListener('click', closeSplash);
+  splashOverlay.addEventListener('click', (e) => { if(e.target === splashOverlay) closeSplash(); });
+
+  let splashAlreadyShown = false;
+  try { splashAlreadyShown = sessionStorage.getItem('udusSplashShown') === '1'; } catch(err) {}
+  if(!splashAlreadyShown){
+    setTimeout(() => {
+      splashOverlay.classList.add('open');
+      try { sessionStorage.setItem('udusSplashShown', '1'); } catch(err) {}
+    }, 900);
+  }
+
+  /* ---- nav dropdowns: İdman / Digər ---- */
+  const idmanBtn = document.getElementById('idmanBtn');
+  const idmanDropdown = document.getElementById('idmanDropdown');
+  const digerBtn = document.getElementById('digerBtn');
+  const digerDropdown = document.getElementById('digerDropdown');
+
+  function closeNavDropdowns(){
+    idmanDropdown.classList.remove('open');
+    digerDropdown.classList.remove('open');
+  }
+  idmanBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = idmanDropdown.classList.toggle('open');
+    digerDropdown.classList.remove('open');
+  });
+  digerBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = digerDropdown.classList.toggle('open');
+    idmanDropdown.classList.remove('open');
+  });
+  document.addEventListener('click', (e) => {
+    if(!idmanBtn.contains(e.target) && !idmanDropdown.contains(e.target)
+       && !digerBtn.contains(e.target) && !digerDropdown.contains(e.target)){
+      closeNavDropdowns();
+    }
+  });
+
+  /* ---- content pages (İdman / Digər submenu items) ---- */
+  const contentOverlay = document.getElementById('contentOverlay');
+  const contentIcon = document.getElementById('contentIcon');
+  const contentTitle = document.getElementById('contentTitle');
+  const contentSubtitle = document.getElementById('contentSubtitle');
+  const contentBody = document.getElementById('contentBody');
+
+  const contentData = {
+    kiberidman: {
+      icon: '🎮', title: 'Kiberidman',
+      subtitle: 'CS2, Dota 2, Valorant və daha çoxu üzrə mərc bazarları',
+      body: `
+        <p>Kiberidman bölməsində dünyanın ən böyük turnirləri üzrə canlı və gündəlik mərc bazarları toplanıb. Xəritə üzrə nəticə, ilk qan, ümumi round sayı və digər xüsusi bazarlar mövcuddur.</p>
+        <div class="content-highlights">
+          <div><strong>CS2</strong>Major və regional liqalar</div>
+          <div><strong>Dota 2</strong>Beynəlxalq turnirlər</div>
+          <div><strong>Valorant</strong>VCT seriyası</div>
+          <div><strong>LoL</strong>LEC / LCK / LCS</div>
+        </div>`
+    },
+    tazi: {
+      icon: '🐕', title: 'Tazı yarışları',
+      subtitle: 'Beynəlxalq tazı yarışları üzrə gündəlik proqram',
+      body: `
+        <p>Günün tazı yarışları üzrə treklər, start vaxtları və qazanan/yer bazarları bu bölmədə toplanıb. Hər yarış üçün əvvəlki nəticələr də əlçatandır.</p>
+        <div class="content-highlights">
+          <div><strong>6-8</strong>Gündəlik yarış sayı</div>
+          <div><strong>1-ci yer</strong>Qazanan bazarı</div>
+          <div><strong>Forecast</strong>1-2-ci yer sırası</div>
+        </div>`
+    },
+    idman: {
+      icon: '⚽', title: 'İdman',
+      subtitle: '30-dan çox idman növü üzrə əsas mərc bazarları',
+      body: `
+        <p>Futboldan tutmuş masa tennisinə qədər geniş idman siyahısı üzərində 1x2, handikap, ümumi (over/under) və dəqiq hesab kimi bazarlar təklif olunur.</p>
+        <div class="content-highlights">
+          <div><strong>⚽ Futbol</strong>Ən çox mərc olunan</div>
+          <div><strong>🏀 Basketbol</strong>NBA və Avropa liqaları</div>
+          <div><strong>🎾 Tennis</strong>ATP / WTA</div>
+          <div><strong>🏐 Voleybol</strong>Milli liqalar</div>
+        </div>`
+    },
+    nard: {
+      icon: '🎲', title: 'Uduş Nard',
+      subtitle: 'Onlayn nərd otaqları — real vaxtda oyna',
+      body: `
+        <p>Uduş Nard bölməsində müxtəlif mərc səviyyəli otaqlara qoşularaq başqa istifadəçilərə qarşı klassik nərd oynaya bilərsiniz. Tək oyun və turnir formatları mövcuddur.</p>
+        <div class="content-highlights">
+          <div><strong>1 nəfərlik</strong>Sürətli oyun</div>
+          <div><strong>Turnir</strong>Həftəlik cədvəl</div>
+          <div><strong>VIP otaq</strong>Yüksək mərc limiti</div>
+        </div>`
+    },
+    '1x2': {
+      icon: '🔢', title: '1x2 mərc növü',
+      subtitle: 'Ən sadə və populyar mərc formatı',
+      body: `
+        <p>1x2 formatında oyunun əsas nəticəsinə mərc qoyulur: <strong>1</strong> — ev sahibinin qələbəsi, <strong>X</strong> — heç-heçə, <strong>2</strong> — qonaq komandanın qələbəsi.</p>
+        <div class="content-highlights">
+          <div><strong>1</strong>Ev sahibi qazanır</div>
+          <div><strong>X</strong>Heç-heçə</div>
+          <div><strong>2</strong>Qonaq qazanır</div>
+        </div>`
+    },
+    statistika: {
+      icon: '📊', type: 'stats', title: 'Statistika',
+      subtitle: 'Komandaların son forma göstəriciləri',
+      stats: [
+        {label:'Bu həftə oynanan matç', value:'1 284'},
+        {label:'Ən çox mərc olunan liqa', value:'Premyer Liqa'},
+        {label:'Orta qol sayı / matç', value:'2.7'},
+      ],
+      bars: [
+        {label:'B.e', value:62}, {label:'Ç.a', value:48}, {label:'Ç', value:75},
+        {label:'C.a', value:54}, {label:'C', value:90}, {label:'Ş', value:100}, {label:'B', value:80}
+      ],
+      barCaption: 'Günlərə görə mərc aktivliyi (%)'
+    },
+    blog: {
+      icon: '📰', type: 'blog', title: 'Blog',
+      subtitle: 'İdman dünyasından analiz və xəbərlər',
+      posts: [
+        {tag:'Analiz', title:'Premyer Liqada mövsümün ilk 5 həftəsi', excerpt:'Liderlik yarışında gözlənilməz nəticələr və statistik icmal.'},
+        {tag:'Bələdçi', title:'1x2 və handikap mərcləri arasındaki fərq', excerpt:'Yeni istifadəçilər üçün əsas mərc formatlarının izahı.'},
+        {tag:'Xəbər', title:'Kiberidman təqvimi yeniləndi', excerpt:'Payız mövsümü üçün böyük turnirlərin tarixləri açıqlandı.'}
+      ]
+    },
+    posterler: {
+      icon: '🖼️', type: 'posters', title: 'Posterlər',
+      subtitle: 'Cari kampaniya və turnir posterləri',
+      posters: [
+        {text:'İLK DEPOZİT<br/>BONUSU', grad:'linear-gradient(150deg, var(--red-950), var(--red-600))'},
+        {text:'VIP BONUS<br/>15%', grad:'linear-gradient(150deg, var(--ink-950), var(--ink-800))'},
+        {text:'ERKƏN UDUŞ<br/>YENİ MƏRC', grad:'linear-gradient(150deg, var(--red-700), var(--gold-400))'},
+        {text:'UDUŞ NARD<br/>TURNİRİ', grad:'linear-gradient(150deg, var(--red-950), var(--red-700))'}
+      ]
+    },
+    menteqeler: {
+      icon: '📍', type: 'outlets', title: 'Məntəqələr',
+      subtitle: 'Bakı və regionlarda satış məntəqələri',
+      outlets: [
+        {name:'Uduş.az — Nərimanov filialı', addr:'Bakı, Nərimanov r., H. Zərdabi pr. 88', hours:'09:00–23:00'},
+        {name:'Uduş.az — 28 May filialı', addr:'Bakı, Nəsimi r., Nizami küç. 203', hours:'09:00–23:00'},
+        {name:'Uduş.az — Gəncə filialı', addr:'Gəncə, Şah İsmayıl Xətai pr. 12', hours:'10:00–22:00'},
+        {name:'Uduş.az — Sumqayıt filialı', addr:'Sumqayıt, 24-cü mikrorayon', hours:'10:00–22:00'}
+      ]
+    },
+    suallariniz: {
+      icon: '❓', type: 'faq', title: 'Suallarınız',
+      subtitle: 'Ən çox verilən suallar',
+      faqs: [
+        {q:'Hesab yaratmaq üçün nə lazımdır?', a:'Ad, soyad, telefon nömrəniz və şifrə ilə qeydiyyatdan keçə bilərsiniz. 18 yaşdan yuxarı olmaq şərtdir.'},
+        {q:'Balansımı necə artıra bilərəm?', a:'Hesab menyusundan "Balansı artır" seçərək bank kartı və ya vauçer kodu ilə balansınızı artıra bilərsiniz.'},
+        {q:'Bilet nəticəmi necə yoxlaya bilərəm?', a:'"Bileti Yoxla" bölməsində kuponunuzdakı barkodun ilk 13 rəqəmini daxil edərək nəticəni öyrənə bilərsiniz.'},
+        {q:'Satış məntəqələri harada yerləşir?', a:'"Məntəqələr" bölməsində şəhər üzrə bütün fiziki satış nöqtələrinin ünvanlarını tapa bilərsiniz.'}
+      ]
+    },
+    haqqimizda: {
+      icon: '🏛️', title: 'Haqqımızda',
+      subtitle: 'Uduş.az komandası haqqında',
+      body: `
+        <p>Uduş.az — idman mərcləri, canlı yayım və əyləncə oyunlarını bir platformada birləşdirən nümayiş məqsədli layihədir. Məqsədimiz sadə, sürətli və etibarlı istifadəçi təcrübəsi təqdim etməkdir.</p>
+        <div class="content-highlights">
+          <div><strong>30+</strong>İdman növü</div>
+          <div><strong>100K+</strong>Tətbiq yükləməsi</div>
+          <div><strong>4</strong>Şəhərdə fiziki filial</div>
+        </div>`
+    }
+  };
+
+  function renderContent(key){
+    const item = contentData[key];
+    if(!item) return;
+    contentIcon.textContent = item.icon;
+    contentTitle.textContent = item.title;
+    contentSubtitle.textContent = item.subtitle;
+
+    if(item.type === 'faq'){
+      contentBody.innerHTML = '<div class="faq-list">' + item.faqs.map((f, i) => `
+        <div class="faq-item" data-i="${i}">
+          <button type="button" class="faq-q"><span>${f.q}</span><span class="chevron">▾</span></button>
+          <div class="faq-a"><p>${f.a}</p></div>
+        </div>`).join('') + '</div>';
+      contentBody.querySelectorAll('.faq-item').forEach(el => {
+        el.querySelector('.faq-q').addEventListener('click', () => el.classList.toggle('open'));
+      });
+    } else if(item.type === 'stats'){
+      const max = Math.max(...item.bars.map(b => b.value));
+      contentBody.innerHTML = `
+        <div class="stat-tiles">${item.stats.map(s => `<div><strong>${s.value}</strong><span>${s.label}</span></div>`).join('')}</div>
+        <div>
+          <h4>${item.barCaption}</h4>
+          <div class="bar-chart">${item.bars.map(b => `<div class="bar" style="height:${(b.value/max*100).toFixed(0)}%"><em>${b.value}</em><span>${b.label}</span></div>`).join('')}</div>
+        </div>`;
+    } else if(item.type === 'blog'){
+      contentBody.innerHTML = '<div class="blog-grid">' + item.posts.map(p => `
+        <div class="blog-card">
+          <span class="blog-tag">${p.tag}</span>
+          <h4>${p.title}</h4>
+          <p>${p.excerpt}</p>
+        </div>`).join('') + '</div>';
+    } else if(item.type === 'posters'){
+      contentBody.innerHTML = '<div class="poster-grid">' + item.posters.map(p => `
+        <div class="poster" style="background:${p.grad}">${p.text}</div>`).join('') + '</div>';
+    } else if(item.type === 'outlets'){
+      contentBody.innerHTML = '<div class="outlet-list">' + item.outlets.map(o => `
+        <div class="outlet-row">
+          <div><strong>${o.name}</strong><span>${o.addr}</span></div>
+          <div class="hours">${o.hours}</div>
+        </div>`).join('') + '</div>';
+    } else {
+      contentBody.innerHTML = item.body;
+    }
+  }
+
+  document.querySelectorAll('[data-content]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      closeNavDropdowns();
+      renderContent(btn.dataset.content);
+      contentOverlay.classList.add('open');
+    });
+  });
+  document.getElementById('contentClose').addEventListener('click', () => contentOverlay.classList.remove('open'));
+  contentOverlay.addEventListener('click', (e) => { if(e.target === contentOverlay) contentOverlay.classList.remove('open'); });
+
+  /* ---- oyun nəticələri (results table + cascading filters) ---- */
+  const TODAY = '2026-08-28';
+  const YDAY = '2026-08-27';
+  const WEEK_AGO = '2026-08-24';
+
+  const resultsData = [
+    {id:16307, date:TODAY, time:'15:00', sport:'Futbol', category:'Burundi', league:'Ligue A', event:'Never Give Up Academy — FK Le Messajer Nqozi', h1:'0:0', h2:'0:0', full:'0:0'},
+    {id:14931, date:TODAY, time:'15:00', sport:'Futbol', category:'Ukrayna', league:'Persa Liqa', event:'FC Kolos Kovalivka 2 — SC Poltava', h1:'0:0', h2:'0:1', full:'0:1'},
+    {id:2142,  date:TODAY, time:'14:30', sport:'Futbol', category:'Avstraliya', league:'South Australia State League 1', event:'Adelaide Olimpik — SC Modbyuri Cets', h1:'0:3', h2:'0:1', full:'0:4'},
+    {id:21716, date:TODAY, time:'14:30', sport:'Futbol', category:'Koreya Respublikası', league:'K-Liqası 2', event:'Coennam Draqons — Çeonan Siti FC', h1:'0:0', h2:'1:0', full:'1:0'},
+    {id:18783, date:TODAY, time:'14:30', sport:'Futbol', category:'Koreya Respublikası', league:'K-Liqası 2', event:'FK Ansan Qriners — FK Daequ', h1:'1:0', h2:'0:2', full:'1:2'},
+    {id:2241,  date:TODAY, time:'14:00', sport:'Futbol', category:'Avstraliya', league:'NSW Premyer Liqası 3', event:'SFK Sidney Universiteti — Bonniriqq Uayt Iqls', h1:'0:0', h2:'1:3', full:'1:3'},
+    {id:2998,  date:TODAY, time:'14:00', sport:'Futbol', category:'Koreya Respublikası', league:'VK-Liqa', event:'Incheon Hyundai Steel Red Angels — Qyeonqcu', h1:'1:0', h2:'0:1', full:'1:1'},
+    {id:9031,  date:YDAY,  time:'20:00', sport:'Futbol', category:'Azərbaycan', league:'Premyer Liqa', event:'Qarabağ — Neftçi', h1:'1:0', h2:'0:0', full:'1:0'},
+    {id:9032,  date:WEEK_AGO, time:'19:00', sport:'Futbol', category:'Azərbaycan', league:'Premyer Liqa', event:'Zirə — Sumqayıt', h1:'2:1', h2:'0:1', full:'2:2'},
+    {id:5511,  date:TODAY, time:'21:30', sport:'Basketbol', category:'ABŞ', league:'NBA Summer League', event:'Lakers Blue — Clippers White', h1:'24:22', h2:'26:20', full:'50:42'},
+    {id:5512,  date:YDAY,  time:'19:30', sport:'Basketbol', category:'Azərbaycan', league:'Basketbol Liqası', event:'Sabah BK — Araz-Naxçıvan', h1:'40:35', h2:'38:30', full:'78:65'},
+    {id:7710,  date:TODAY, time:'12:00', sport:'Tennis', category:'Beynəlxalq', league:'ATP Challenger', event:'Əliyev A. — Petrov S.', h1:'6:4', h2:'3:6', full:'2:1'},
+  ];
+
+  const filterSport = document.getElementById('filterSport');
+  const filterCategory = document.getElementById('filterCategory');
+  const filterLeague = document.getElementById('filterLeague');
+  const filterDay = document.getElementById('filterDay');
+  const filterSort = document.getElementById('filterSort');
+  const resultsBody = document.getElementById('resultsBody');
+
+  function fillSelect(select, values, allLabel){
+    const current = select.value;
+    select.innerHTML = `<option value="all">${allLabel}</option>` + values.map(v => `<option value="${v}">${v}</option>`).join('');
+    if(values.includes(current)) select.value = current;
+  }
+
+  function populateSportFilter(){
+    const sports = [...new Set(resultsData.map(r => r.sport))];
+    fillSelect(filterSport, sports, 'Bütün idman növləri');
+  }
+  function populateCategoryFilter(){
+    const sport = filterSport.value;
+    const pool = sport === 'all' ? resultsData : resultsData.filter(r => r.sport === sport);
+    const cats = [...new Set(pool.map(r => r.category))];
+    fillSelect(filterCategory, cats, 'Bütün kateqoriyalar');
+  }
+  function populateLeagueFilter(){
+    const sport = filterSport.value;
+    const cat = filterCategory.value;
+    let pool = resultsData;
+    if(sport !== 'all') pool = pool.filter(r => r.sport === sport);
+    if(cat !== 'all') pool = pool.filter(r => r.category === cat);
+    const leagues = [...new Set(pool.map(r => r.league))];
+    fillSelect(filterLeague, leagues, 'Bütün liqalar');
+  }
+
+  function renderResults(){
+    let rows = [...resultsData];
+    if(filterSport.value !== 'all') rows = rows.filter(r => r.sport === filterSport.value);
+    if(filterCategory.value !== 'all') rows = rows.filter(r => r.category === filterCategory.value);
+    if(filterLeague.value !== 'all') rows = rows.filter(r => r.league === filterLeague.value);
+    if(filterDay.value === 'today') rows = rows.filter(r => r.date === TODAY);
+    else if(filterDay.value === 'yesterday') rows = rows.filter(r => r.date === YDAY);
+    else if(filterDay.value === 'week') rows = rows.filter(r => r.date >= WEEK_AGO);
+
+    rows.sort((a, b) => {
+      const ka = a.date + ' ' + a.time, kb = b.date + ' ' + b.time;
+      return filterSort.value === 'asc' ? ka.localeCompare(kb) : kb.localeCompare(ka);
+    });
+
+    if(!rows.length){
+      resultsBody.innerHTML = `<tr><td colspan="8" class="results-empty">Bu filtrlərə uyğun nəticə tapılmadı.</td></tr>`;
+      return;
+    }
+    resultsBody.innerHTML = rows.map(r => `
+      <tr>
+        <td>${r.date.split('-').reverse().join('.')} ${r.time}</td>
+        <td>${r.id}</td>
+        <td>${r.category}</td>
+        <td>${r.league}</td>
+        <td class="event">${r.event}</td>
+        <td class="score">${r.h1}</td>
+        <td class="score">${r.h2}</td>
+        <td class="score">${r.full}</td>
+      </tr>`).join('');
+  }
+
+  filterSport.addEventListener('change', () => { populateCategoryFilter(); populateLeagueFilter(); renderResults(); });
+  filterCategory.addEventListener('change', () => { populateLeagueFilter(); renderResults(); });
+  filterLeague.addEventListener('change', renderResults);
+  filterDay.addEventListener('change', renderResults);
+  filterSort.addEventListener('change', renderResults);
+
+  populateSportFilter();
+  populateCategoryFilter();
+  populateLeagueFilter();
+  renderResults();
+</script>
+
+<!-- Supabase inteqrasiyası: qeydiyyat formasının (ad/soyad/telefon və ya e-poçt) daxil olan
+     dəyərlərini "registrations" cədvəlinə yazır. Şifrə BURAYA QƏSDƏN daxil edilmir —
+     səbəbi README.md-də izah olunub. Konfiqurasiya üçün config.js faylını doldurun. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+  const sb = (window.SUPABASE_URL && window.SUPABASE_ANON_KEY && window.SUPABASE_URL !== 'https://YOUR-PROJECT.supabase.co')
+    ? supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY)
+    : null;
+
+  async function saveRegistration(record){
+    if(!sb){
+      console.warn('[Uduş.az] Supabase konfiqurasiya olunmayıb — config.js faylındakı SUPABASE_URL / SUPABASE_ANON_KEY dəyərlərini doldurun.');
+      return;
+    }
+    const { error } = await sb.from('registrations').insert([record]);
+    if(error) console.error('[Uduş.az] Qeydiyyat Supabase-ə yazılmadı:', error.message);
+  }
+</script>
+</body>
+</html>
